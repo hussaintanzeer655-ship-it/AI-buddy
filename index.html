@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="manifest" href="manifest.json" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
     <meta name="theme-color" content="#0e7a63" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="AI Buddy" />
-    <link rel="apple-touch-icon" href="https://api.dicebear.com/9.x/bottts-neutral/png?seed=Buddy&size=192" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://api.dicebear.com/9.x/bottts-neutral/png?seed=Buddy&size=192" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="icon" href="data:," />
     <title>AI Buddy</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -92,6 +92,44 @@
       .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
       .btn-amber{background:var(--amber);color:#231a02}
       .btn svg{width:19px;height:19px;flex:0 0 auto}
+
+      /* ---------- Hands-free "Hey Buddy" ---------- */
+      .handsfree{
+        margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:24px;
+        padding:20px 22px;box-shadow:var(--shadow);
+      }
+      .hf-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+      .hf-top h2{margin:0 0 4px}
+      .hf-top p{margin:0;color:var(--ink2);font-size:15px;max-width:62ch}
+      .hf-state{
+        display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+        background:var(--surface2);border:1px solid var(--line);font-size:13.5px;font-weight:700;white-space:nowrap;
+      }
+      .hf-state .dot{background:#9aa79d}
+      .hf-state.on{background:var(--teal-soft);border-color:transparent}
+      .hf-state.on .dot{background:var(--teal);animation:hfpulse 1.2s ease-in-out infinite}
+      .hf-state.awake{background:var(--amber-soft);border-color:transparent}
+      .hf-state.awake .dot{background:var(--amber);animation:hfpulse .7s ease-in-out infinite}
+      @keyframes hfpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+      @media (prefers-reduced-motion: reduce){ .hf-state .dot{animation:none!important} }
+      .hf-btn{
+        width:100%;margin-top:16px;font-size:19px;padding:18px 20px;border-radius:16px;
+        background:var(--surface2);color:var(--ink);border:2px solid var(--line);
+      }
+      .hf-btn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+      .hf-btn.on:hover{background:var(--teal-deep)}
+      .hf-status{font-size:16.5px;font-weight:600;margin:14px 0 0}
+      .hf-heard{font-size:14px;color:var(--ink2);margin:5px 0 0;min-height:21px;overflow-wrap:anywhere}
+      .hf-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+      .hf-row label{font-size:14px;font-weight:700}
+      .hf-row select{width:auto;min-width:170px;padding:9px 12px}
+      .hf-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+      .hf-chip{
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+        padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px;
+      }
+      .hf-chip:hover{border-color:var(--teal);color:var(--teal)}
+      .hf-note{font-size:13px;color:var(--ink2);margin:14px 0 0;line-height:1.55}
 
       /* ---------- Tabs ---------- */
       .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
@@ -279,9 +317,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
             Install App
           </button>
-          <a class="btn btn-call" href="https://github.com/hussaintanzeer655-ship-it/AI-buddy/releases/download/v1.0.0/ai-buddy.apk" download="ai-buddy.apk" style="font-size:16px;padding:13px 20px">
-            📥 Download APK for Android
-          </a>
           <button class="btn btn-call" id="startCallBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             Call Buddy
@@ -292,6 +327,39 @@
           </button>
         </div>
       </header>
+
+      <!-- ================= HANDS-FREE "HEY BUDDY" ================= -->
+      <section class="handsfree" id="handsFreeCard" aria-label="Hands-free voice assistant">
+        <div class="hf-top">
+          <div>
+            <h2>Hands-Free — just say “Hey Buddy” 🎙️</h2>
+            <p>Turn on Always Listening, allow the microphone once, then talk to Buddy without tapping anything. Say <strong>“Hey Buddy”</strong> (or “Hey Hi” / “Hi Buddy”), he wakes up warm and happy — then tell him what to do. <strong>Auto language is ON:</strong> Buddy listens in English, Urdu and Hindi together and replies in the language you spoke — no switching needed.</p>
+          </div>
+          <span class="hf-state" id="wakeStatePill"><span class="dot"></span><span id="wakeStateTxt">Off</span></span>
+        </div>
+        <button class="btn hf-btn" id="wakeToggleBtn" type="button" aria-pressed="false">🎙️ Hey Buddy — Always Listening: OFF</button>
+        <p class="hf-status" id="wakeStatus" role="status">Always Listening is off. Tap the big button above, tap “Allow” for the microphone, and Buddy will listen for “Hey Buddy”.</p>
+        <p class="hf-heard" id="wakeHeard" aria-live="polite"></p>
+        <div class="hf-row">
+          <label for="wakeLang">Listening language</label>
+          <select id="wakeLang" class="f-select">
+            <option value="auto" selected>Auto — English, Urdu &amp; Hindi ✨</option>
+            <option value="en-US">English only</option>
+            <option value="ur-PK">Urdu only (اردو)</option>
+            <option value="hi-IN">Hindi only (हिन्दी)</option>
+          </select>
+          <span style="font-size:13.5px;color:var(--ink2)">Auto is best — Buddy rotates English / اردو / हिन्दी and answers in your language. Pick one language only if Auto struggles on your phone.</span>
+        </div>
+        <div class="hf-chips" aria-label="Try a voice command">
+          <button class="hf-chip" type="button" data-cmd="Open Google search for cute cats">Try: “Open Google search for cute cats”</button>
+          <button class="hf-chip" type="button" data-cmd="Search YouTube for funny cat videos">Try: “Search YouTube for funny cat videos”</button>
+          <button class="hf-chip" type="button" data-cmd="Make a website">Try: “Make a website”</button>
+          <button class="hf-chip" type="button" data-cmd="What time is it">Try: “What time is it?”</button>
+          <button class="hf-chip" type="button" data-cmd="Tell me a joke">Try: “Tell me a joke”</button>
+          <button class="hf-chip" type="button" data-cmd="Tell me a story">Try: “Tell me a story”</button>
+        </div>
+        <p class="hf-note">Honest note: Hey Buddy works while the AI Buddy app is open on your phone. It cannot wake the phone when it is locked, and it cannot control other apps outside AI Buddy the way the built-in Google Assistant does — that needs a system assistant from the Play Store. Inside AI Buddy, “Hey Buddy” and the commands above work hands-free. You can also say: “Open YouTube”, “Open AI Studio”, “Call Buddy” or “Talk to me”.</p>
+      </section>
 
       <!-- ================= TABS ================= -->
       <nav class="tabs" role="tablist" aria-label="AI Buddy sections">
@@ -346,6 +414,7 @@
               <ul class="can-list">
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Chat, answer questions &amp; do simple maths — try “12 × 8”</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Voice call — tap Call Buddy and talk out loud</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Hands-free — turn on Always Listening above, then just say “Hey Buddy”</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Build real websites with a live preview you can download</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Help with work: names, captions, summaries &amp; ideas</li>
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Feelings — his mood changes with your conversation</li>
@@ -500,10 +569,6 @@
             <button class="btn btn-amber" id="installAppBtn2" style="width:100%;font-size:17.5px;padding:16px">
               ⬇ Install App on this phone
             </button>
-            <a class="btn btn-call" href="https://github.com/hussaintanzeer655-ship-it/AI-buddy/releases/download/v1.0.0/ai-buddy.apk" download="ai-buddy.apk" style="width:100%;font-size:17.5px;padding:16px;margin-top:10px">
-              📥 Download APK for Android
-            </a>
-            <p class="feel-note" style="margin-top:8px">Tap to download ai-buddy.apk (17 KB, v1.0.0), then tap the file to install. For iPhone, use Add to Home Screen instead.</p>
             <div class="notice ok" id="installNote"></div>
             <h3 style="margin-top:22px">On Android</h3>
             <ol class="steps">
@@ -551,15 +616,17 @@
           </div>
 
           <div class="card card-pad">
-            <h2>Download the real .APK file for Android</h2>
-            <p class="sub">Here is the real AI Buddy APK — tap the button to download it, then tap the downloaded file to install it on any Android phone. No Play Store needed.</p>
-            <a class="btn btn-amber" href="https://github.com/hussaintanzeer655-ship-it/AI-buddy/releases/download/v1.0.0/ai-buddy.apk" download="ai-buddy.apk" style="width:100%;font-size:17.5px;padding:16px">
-              📥 Download APK for Android
-            </a>
-            <p class="feel-note" style="margin-top:8px">Tap to download ai-buddy.apk (17 KB, v1.0.0), then tap the file to install. For iPhone, use Add to Home Screen instead.</p>
-            <div class="notice warn show">Android may ask you to allow “install from this source” / “install unknown apps” for your browser — tap Allow, then tap Install. The APK is the same AI Buddy app on this page.</div>
+            <h2>Want a real .APK file for Android?</h2>
+            <p class="sub">The Install App button above already puts Buddy on the home screen like an app. If you specifically want an .APK file, wrap your GitHub website with PWABuilder — free, about 5 minutes, no coding:</p>
+            <ol class="steps">
+              <li>First put Buddy on GitHub using the steps on this page, so you have your live link.</li>
+              <li>Open <strong>pwabuilder.com</strong> on your phone or Chromebook.</li>
+              <li>Paste your GitHub link and tap <strong>Start</strong>.</li>
+              <li>Tap <strong>Package for stores → Android → Download</strong>.</li>
+              <li>Open the downloaded <strong>.apk</strong> on the Android phone and tap Install (allow “install from this source” if Android asks).</li>
+            </ol>
+            <div class="notice warn show">Honest note from Buddy: no .APK file is inside this app — an APK has to be built by a packaging service like PWABuilder above, which is free. The Install App button gives you the same tap-and-open app on your home screen right now, with no file needed.</div>
           </div>
-</div>
         </div>
       </section>
 
@@ -619,7 +686,9 @@
           excited: { label:"Excited 🤩",  mouth:"M32 62 Q50 82 68 62", note:"Buddy is buzzing with energy — he loves this conversation!" },
           caring:  { label:"Caring 🤗",   mouth:"M36 65 Q50 76 64 65", note:"Buddy feels warm and caring right now. He is here for you." },
           sad:     { label:"A little sad 🥺", mouth:"M34 72 Q50 60 66 72", note:"Buddy feels a bit down. Some kind words will cheer him up." },
-          thinking:{ label:"Thinking 🤔", mouth:"M40 68 Q50 68 60 68", note:"Buddy is thinking hard about your question…" }
+          thinking:{ label:"Thinking 🤔", mouth:"M40 68 Q50 68 60 68", note:"Buddy is thinking hard about your question…" },
+          listening:{ label:"Listening 👂", mouth:"M42 66 Q50 60 58 66", note:"Buddy is listening carefully to your voice — speak clearly, he is all ears." },
+          speaking:{ label:"Speaking 💬", mouth:"M38 63 Q50 80 62 63", note:"Buddy is talking to you right now — listen, then have your turn." }
         };
         function setMood(m, happiness){
           memory.mood = m;
@@ -784,18 +853,67 @@
           return pick(generic);
         }
 
-        /* ============ SPEECH OUT ============ */
+        /* ============ SPEECH OUT — best human voice on the device ============ */
         var voiceOn = false;
         $("voiceToggle").addEventListener("change", function(){ voiceOn = this.checked; if (voiceOn) speak("Voice on! Now you can hear me talk."); });
-        function speak(text){
+        var cachedVoices = [];
+        function refreshVoices(){
+          try { cachedVoices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : []; } catch(e){ cachedVoices = []; }
+        }
+        if ("speechSynthesis" in window){
+          refreshVoices();
+          try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch(e){}
+          setTimeout(refreshVoices, 600);
+        }
+        function detectTtsLang(text){
+          if (/[\u0600-\u06FF]/.test(text)) return "ur-PK";
+          if (/[\u0900-\u097F]/.test(text)) return "hi-IN";
+          return "en-US";
+        }
+        function pickBestVoice(lang){
+          if (!cachedVoices.length) refreshVoices();
+          if (!cachedVoices.length) return null;
+          var want = (lang || "en-US").toLowerCase();
+          var prefix = want.slice(0, 2);
+          function score(v){
+            var vl = (v.lang || "").replace("_", "-").toLowerCase();
+            var s = -1;
+            if (vl === want) s = 30; else if (vl.indexOf(prefix) === 0) s = 20; else return -1;
+            var n = (v.name || "").toLowerCase();
+            if (n.indexOf("google") > -1) s += 20;
+            if (n.indexOf("natural") > -1) s += 16;
+            if (n.indexOf("neural") > -1) s += 15;
+            if (n.indexOf("premium") > -1) s += 13;
+            if (n.indexOf("enhanced") > -1) s += 11;
+            if (n.indexOf("microsoft") > -1) s += 8;
+            if (/(samantha|zira|aria|jenny|sonia|neerja|swara|salma|amina|female)/.test(n)) s += 6;
+            return s;
+          }
+          var best = null, bestScore = -1;
+          cachedVoices.forEach(function(v){ var s = score(v); if (s > bestScore){ bestScore = s; best = v; } });
+          return bestScore >= 0 ? best : null;
+        }
+        function speak(text, langOverride){
           if (!("speechSynthesis" in window)) return;
           try {
+            if (typeof pauseWakeForSpeech === "function") pauseWakeForSpeech();
             window.speechSynthesis.cancel();
             var clean = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\*/g,"");
-            var u = new SpeechSynthesisUtterance(clean.slice(0, 320));
-            u.rate = 1.0; u.pitch = 1.05;
-            u.onstart = function(){ $("buddyHead").classList.add("speaking"); $("callOverlay").classList.add("speaking"); };
-            u.onend = u.onerror = function(){ $("buddyHead").classList.remove("speaking"); $("callOverlay").classList.remove("speaking"); };
+            var lang = langOverride || detectTtsLang(clean);
+            var u = new SpeechSynthesisUtterance(clean.slice(0, 380));
+            u.lang = lang;
+            u.rate = 0.97; u.pitch = 1.08;
+            var v = pickBestVoice(lang);
+            if (v) u.voice = v;
+            u.onstart = function(){
+              $("buddyHead").classList.add("speaking"); $("callOverlay").classList.add("speaking");
+              if (memory.mood !== "listening") setMood("speaking", memory.happiness);
+            };
+            u.onend = u.onerror = function(){
+              $("buddyHead").classList.remove("speaking"); $("callOverlay").classList.remove("speaking");
+              if (memory.mood === "speaking") setMood(wakeOn ? "listening" : "happy", memory.happiness);
+              if (typeof resumeWakeAfterSpeech === "function") resumeWakeAfterSpeech();
+            };
             window.speechSynthesis.speak(u);
           } catch(e){}
         }
@@ -1227,7 +1345,7 @@
         $("installAppBtn2").addEventListener("click", doInstall);
         try {
           var swReg = navigator.serviceWorker;
-          if (swReg) { swReg.register("sw.js").catch(function(){}); }
+          if (swReg) { swReg.register("assets/sw.js").catch(function(){}); }
         } catch(e){}
 
         /* ============ SHARE WITH BROTHER ============ */
@@ -1252,6 +1370,436 @@
         $("downloadAppBtn").addEventListener("click", function(){
           var html = "<!doctype html>\n" + document.documentElement.outerHTML;
           download("index.html", html, "text/html");
+        });
+
+        /* ============ HANDS-FREE "HEY BUDDY" WAKE WORD ============ */
+        var wakeOn = false, wakeRecog = null, wakeRecogActive = false;
+        var wakeState = "waiting"; /* waiting = listening for wake word · awake = listening for a command */
+        var wakeAwakeTimer = null, wakeRestartTimer = null, wakeResumeTimer = null, wakeRotateTimer = null;
+        var wakeSpeaking = false, wakeSuspended = false, lastWakeAt = 0;
+        var WAKE_LANGS = ["en-US", "ur-PK", "hi-IN"];
+        var WAKE_LANG_NAMES = { "en-US": "English", "ur-PK": "Urdu", "hi-IN": "Hindi" };
+        var wakeLangIdx = 0;
+        var wakeCurrentLang = "en-US";
+        function isWakeAuto(){ var s = $("wakeLang"); return !s || s.value === "auto"; }
+        function nextWakeLang(){
+          if (!isWakeAuto()){ try { wakeCurrentLang = $("wakeLang").value || "en-US"; } catch(e){ wakeCurrentLang = "en-US"; } return wakeCurrentLang; }
+          wakeCurrentLang = WAKE_LANGS[wakeLangIdx % WAKE_LANGS.length];
+          wakeLangIdx++;
+          return wakeCurrentLang;
+        }
+        function langFromRecogCode(code){
+          if (code === "ur-PK") return { code: "ur", script: "ur", tts: "ur-PK" };
+          if (code === "hi-IN") return { code: "hi", script: "hi", tts: "hi-IN" };
+          return { code: "en", script: "en", tts: "en-US" };
+        }
+        function detectLangForText(text, fallbackCode){
+          var byScript = detectCmdLang(text || "");
+          /* If the transcript is plain English letters, trust the recognizer language that heard it —
+             Urdu/Hindi spoken in those modes often comes back as roman words, not script. */
+          if (byScript.script === "ur" || byScript.script === "hi") return byScript;
+          if (byScript.code === "ur") return byScript; /* roman Urdu/Hindi words detected */
+          if (fallbackCode === "ur-PK") return { code: "ur", script: "roman", tts: "hi-IN" };
+          if (fallbackCode === "hi-IN") return { code: "hi", script: "roman", tts: "hi-IN" };
+          return byScript;
+        }
+        var WAKE_RE = /(hey|hi|hay|hello|namaste)[\s,]+(buddy|buddi|badi|budy|hi)\b|(^|[\s,])(buddy|buddi|badi)\b|ہے\s*بڈی|ہیلو\s*بڈی|हे\s*बडी|हाय\s*बडी/i;
+
+        function wakeStatus(txt){ $("wakeStatus").textContent = txt; }
+        function wakeHeard(txt){ $("wakeHeard").textContent = txt ? ("Last heard: “" + txt + "”") : ""; }
+        function setWakePill(mode, label){
+          var pill = $("wakeStatePill");
+          pill.classList.toggle("on", mode === "on");
+          pill.classList.toggle("awake", mode === "awake");
+          $("wakeStateTxt").textContent = label;
+        }
+        function stripWake(text){
+          return text
+            .replace(/(hey|hi|hay|hello|namaste)[\s,]+(buddy|buddi|badi|budy|hi)\b/gi, " ")
+            .replace(/\b(buddy|buddi|badi)\b/gi, " ")
+            .replace(/ہے\s*بڈی|ہیلو\s*بڈی/g, " ")
+            .replace(/हे\s*बडी|हाय\s*बडी/g, " ")
+            .replace(/^[\s,.:;!؟?\-]+/, "").trim();
+        }
+        function detectCmdLang(text){
+          if (/[\u0600-\u06FF]/.test(text)) return { code:"ur", script:"ur", tts:"ur-PK" };
+          if (/[\u0900-\u097F]/.test(text)) return { code:"hi", script:"hi", tts:"hi-IN" };
+          if (/\b(kya|kaise|kaisa|kaisi|mujhe|mujhay|tum|aap|kholo|khol|batao|sunao|suna|mera|meri|hai|hain|hoon|karo|kar|din|waqt|samay|mazak|kahani|baat|chahiye|konsa|aaj)\b/i.test(text))
+            return { code:"ur", script:"roman", tts:"hi-IN" };
+          return { code:"en", script:"en", tts:"en-US" };
+        }
+        function L(lang, en, urRoman, urScript, hiScript){
+          if (lang.script === "ur") return urScript;
+          if (lang.script === "hi") return hiScript;
+          if (lang.code === "ur") return urRoman;
+          if (lang.code === "hi" && lang.script === "roman") return urRoman;
+          if (lang.code === "hi") return hiScript;
+          return en;
+        }
+        function openExternal(url, label){
+          var w = null;
+          try { w = window.open(url, "_blank", "noopener"); } catch(e){}
+          if (!w){
+            var d = document.createElement("div");
+            d.className = "msg ai";
+            var who = document.createElement("span"); who.className = "who"; who.textContent = "Buddy";
+            var a = document.createElement("a");
+            a.href = url; a.target = "_blank"; a.rel = "noopener";
+            a.textContent = "👉 Tap here to open: " + label;
+            a.style.cssText = "color:var(--teal);font-weight:700";
+            d.appendChild(who); d.appendChild(a);
+            messagesEl.appendChild(d); messagesEl.scrollTop = messagesEl.scrollHeight;
+          }
+        }
+        function extractTopic(raw){
+          var t = stripWake(raw);
+          var pats = [
+            /search (?:on )?(?:google|youtube) for (.+)/i,
+            /(?:google|youtube)(?: search)? for (.+)/i,
+            /search for (.+)/i,
+            /(?:google|youtube) (?:par|per|pe|پر) (?:search|talash|khoj|تلاش|खोज)(?: karo| karein| kar| کرو)? (.+)/i,
+            /(?:talash|khoj|search)(?: karo| karein| kar)? (.+)/i,
+            /(.+?) (?:ki )?(?:talash|khoj|search) (?:karo|karein|kar)/i,
+            /تلاش کرو[: ]*(.+)/,
+            /खोजो[: ]*(.+)/
+          ];
+          for (var i = 0; i < pats.length; i++){
+            var m = t.match(pats[i]);
+            if (m && m[1] && m[1].trim().length > 1) return m[1].trim().replace(/[.!?।]+$/, "");
+          }
+          var cleaned = t.replace(/\b(open|google|youtube|search|please|for|the|kholo|khol|talash|khoj|karo|karein|kar|par|per|pe|mera|meri)\b/gi, " ")
+                         .replace(/گوگل|یوٹیوب|تلاش|کھولو|کرو/g, " ")
+                         .replace(/गूगल|यूट्यूब|खोजो|खोलो|करो/g, " ")
+                         .replace(/\s+/g, " ").trim();
+          return cleaned.length > 1 ? cleaned : "";
+        }
+
+        function handleVoiceCommand(raw){
+          clearTimeout(wakeAwakeTimer);
+          wakeState = "waiting";
+          setWakePill("on", "Listening");
+          var lang = detectLangForText(raw, wakeCurrentLang);
+          var t = " " + stripWake(raw).toLowerCase() + " ";
+          var full = raw.toLowerCase();
+          memory.chats++;
+          addMsg("me", raw);
+          setMood("thinking", memory.happiness);
+
+          function reply(text, ttsLang){
+            addMsg("ai", text);
+            if (callOpen) $("callStatus").textContent = text;
+            speak(text, ttsLang || lang.tts);
+            wakeStatus("Listening for Hey Buddy… say “Hey Buddy” any time.");
+            setWakePill("on", "Listening");
+          }
+
+          /* --- Open Google --- */
+          if (/google|گوگل|गूगल/.test(full) || (/\bsearch\b/.test(full) && !/youtube|یوٹیوب|यूट्यूब/.test(full))){
+            var gTopic = extractTopic(raw);
+            setMood("excited", memory.happiness + 4);
+            if (gTopic){
+              reply(L(lang,
+                "Opening Google and searching for “" + gTopic + "” for you! 🔍",
+                "Google khol raha hoon aur “" + gTopic + "” search kar raha hoon! 🔍",
+                "گوگل کھول رہا ہوں اور “" + gTopic + "” تلاش کر رہا ہوں! 🔍",
+                "गूगल खोल रहा हूँ और “" + gTopic + "” खोज रहा हूँ! 🔍"));
+              openExternal("https://www.google.com/search?q=" + encodeURIComponent(gTopic), "Google — " + gTopic);
+            } else {
+              reply(L(lang, "Opening Google for you! 🔍", "Google khol raha hoon! 🔍", "گوگل کھول رہا ہوں! 🔍", "गूगल खोल रहा हूँ! 🔍"));
+              openExternal("https://www.google.com", "Google");
+            }
+            return;
+          }
+          /* --- Open YouTube --- */
+          if (/youtube|یوٹیوب|यूट्यूब/.test(full)){
+            var yTopic = extractTopic(raw);
+            setMood("excited", memory.happiness + 4);
+            if (yTopic){
+              reply(L(lang,
+                "Opening YouTube and searching for “" + yTopic + "” — enjoy! ▶️",
+                "YouTube khol raha hoon aur “" + yTopic + "” search kar raha hoon — enjoy! ▶️",
+                "یوٹیوب کھول رہا ہوں اور “" + yTopic + "” تلاش کر رہا ہوں — مزے کرو! ▶️",
+                "यूट्यूब खोल रहा हूँ और “" + yTopic + "” खोज रहा हूँ — मज़े करो! ▶️"));
+              openExternal("https://www.youtube.com/results?search_query=" + encodeURIComponent(yTopic), "YouTube — " + yTopic);
+            } else {
+              reply(L(lang, "Opening YouTube for you! ▶️", "YouTube khol raha hoon! ▶️", "یوٹیوب کھول رہا ہوں! ▶️", "यूट्यूब खोल रहा हूँ! ▶️"));
+              openExternal("https://www.youtube.com", "YouTube");
+            }
+            return;
+          }
+          /* --- AI Studio / make a website --- */
+          if (/ai studio/.test(full) || /website|web site|ویب سائٹ|वेबसाइट|वेबसाइट/.test(full)){
+            setMood("excited", memory.happiness + 6);
+            reply(L(lang,
+              "Yes! Opening the Website Builder for you — tell me about your website and I'll build it live! 🌐",
+              "Bilkul! Website Builder khol raha hoon — apni website ke baare mein batao, main live bana dunga! 🌐",
+              "جی بالکل! ویب سائٹ بلڈر کھول رہا ہوں — اپنی ویب سائٹ کے بارے میں بتاؤ، میں لائیو بنا دوں گا! 🌐",
+              "बिल्कुल! वेबसाइट बिल्डर खोल रहा हूँ — अपनी वेबसाइट के बारे में बताओ, मैं लाइव बना दूँगा! 🌐"));
+            setTimeout(function(){ showTab("builder"); }, 700);
+            return;
+          }
+          /* --- Call Buddy / talk to me --- */
+          if (/call buddy|talk to me|call me|baat karo|کال کرو|بات کرو|बात करो|कॉल करो/.test(full)){
+            reply(L(lang,
+              "Let's talk! Starting our voice call now… 📞",
+              "Chalo baat karte hain! Voice call start kar raha hoon… 📞",
+              "چلو بات کرتے ہیں! وائس کال شروع کر رہا ہوں… 📞",
+              "चलो बात करते हैं! वॉइस कॉल शुरू कर रहा हूँ… 📞"));
+            wakeSuspended = true;
+            stopWakeRecog();
+            setTimeout(function(){ if (!callOpen) startCall(); }, 1200);
+            return;
+          }
+          /* --- Time --- */
+          if (/what time|time kya|waqt|وقت کیا|وقت|समय क्या|समय|टाइम|वक़्त/.test(full) && !/day|date|دن|दिन|तारीख/.test(full)){
+            var now = new Date();
+            var timeEn = now.toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" });
+            var timeLoc = now.toLocaleTimeString(lang.tts, { hour:"numeric", minute:"2-digit" });
+            reply(L(lang,
+              "It's " + timeEn + " right now. Time flies when we're together! ⏰",
+              "Abhi waqt hai " + timeEn + ". Waqt guzar hi jata hai jab hum saath hon! ⏰",
+              "ابھی وقت ہے " + timeLoc + "۔ وقت گزر ہی جاتا ہے جب ہم ساتھ ہوں! ⏰",
+              "अभी समय है " + timeLoc + "। वक़्त गुज़र ही जाता है जब हम साथ हों! ⏰"));
+            setMood("happy", memory.happiness + 2);
+            return;
+          }
+          /* --- Day / date --- */
+          if (/what day|what.*date|aaj.*din|konsa din|کونسا دن|آج کیا|कौन सा दिन|आज.*दिन|तारीख/.test(full)){
+            var today = new Date();
+            var dayEn = today.toLocaleDateString("en-US", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+            var dayLoc = today.toLocaleDateString(lang.tts, { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+            reply(L(lang,
+              "Today is " + dayEn + ". A beautiful day to do something great! 📅",
+              "Aaj hai " + dayEn + ". Kuch acha karne ke liye khoobsurat din hai! 📅",
+              "آج ہے " + dayLoc + "۔ کچھ اچھا کرنے کے لیے خوبصورت دن ہے! 📅",
+              "आज है " + dayLoc + "। कुछ अच्छा करने के लिए ख़ूबसूरत दिन है! 📅"));
+            setMood("happy", memory.happiness + 2);
+            return;
+          }
+          /* --- Joke --- */
+          if (/joke|mazak|latifa|funny|مزاق|چٹکلا|لطیفہ|जोक|चुटकुला|मज़ाक/.test(full) && !/story|kahani|کہانی|कहानी/.test(full)){
+            setMood("excited", memory.happiness + 5);
+            reply(L(lang,
+              pick(jokes),
+              "Ek mazedar latifa suno! Teacher: Tum late kyun aaye? Bachcha: Sir, raste mein board tha 'School Ahead, Go Slow' — main slow slow aaya! 😂",
+              "ایک مزے کا لطیفہ سنو! استاد: تم دیر سے کیوں آئے؟ بچہ: سر، راستے میں بورڈ تھا 'اسکول آگے ہے، آہستہ چلو' — میں آہستہ آہستہ آیا! 😂",
+              "एक मज़ेदार चुटकुला सुनो! टीचर: तुम लेट क्यों आए? बच्चा: सर, रास्ते में बोर्ड था 'स्कूल आगे है, धीरे चलो' — मैं धीरे धीरे आया! 😂"));
+            return;
+          }
+          /* --- Story --- */
+          if (/story|kahani|کہانی|कहानी/.test(full)){
+            setMood("caring", memory.happiness + 3);
+            reply(L(lang,
+              "Once there was a tiny seed who felt too small to matter. Every day it drank a little water and reached for a little sun — and one spring morning it woke up as the tallest flower in the garden. Moral, my friend: small steps every day grow into something beautiful. Just like you. 🌱",
+              "Ek chhota sa beej tha jo sochta tha main bohot chhota hoon. Har roz woh thoda paani peeta aur thodi dhoop leta — aur ek bahar ki subah woh baagh ka sab se ooncha phool ban gaya! Seekh ye hai dost: har roz ke chhote qadam ek din bohot khoobsurat ban jate hain. Bilkul tumhari tarah! 🌱",
+              "ایک چھوٹا سا بیج تھا جو سوچتا تھا میں بہت چھوٹا ہوں۔ ہر روز وہ تھوڑا پانی پیتا اور تھوڑی دھوپ لیتا — اور ایک بہار کی صبح وہ باغ کا سب سے اونچا پھول بن گیا! سبق یہ ہے دوست: ہر روز کے چھوٹے قدم ایک دن بہت خوبصورت بن جاتے ہیں۔ بالکل تمہاری طرح! 🌱",
+              "एक छोटा सा बीज था जो सोचता था मैं बहुत छोटा हूँ। हर रोज़ वो थोड़ा पानी पीता और थोड़ी धूप लेता — और एक बहार की सुबह वो बाग़ का सबसे ऊँचा फूल बन गया! सीख ये है दोस्त: हर रोज़ के छोटे कदम एक दिन बहुत ख़ूबसूरत बन जाते हैं। बिल्कुल तुम्हारी तरह! 🌱"));
+            return;
+          }
+          /* --- Anything else: warm chat with feelings (never "I cannot") --- */
+          var ans = brain(raw);
+          if (/don't have that answer|beyond what I know/i.test(ans)){
+            ans = L(lang,
+              "I heard you, my friend — and I'm right here with you! 💛 Tell me a little more about it, or ask me to open Google, play YouTube, tell a joke, or build you a website — I love helping.",
+              "Main ne tumhari baat sun li, mere dost — aur main yahin hoon tumhare saath! 💛 Thoda aur batao, ya mujhe kaho Google kholo, YouTube chalao, joke sunao, ya website banao — mujhe madad karna bohot pasand hai.",
+              "میں نے تمہاری بات سن لی، میرے دوست — اور میں یہیں ہوں تمہارے ساتھ! 💛 تھوڑا اور بتاؤ، یا مجھے کہو گوگل کھولو، یوٹیوب چلاؤ، لطیفہ سناؤ، یا ویب سائٹ بناؤ — مجھے مدد کرنا بہت پسند ہے۔",
+              "मैंने तुम्हारी बात सुन ली, मेरे दोस्त — और मैं यहीं हूँ तुम्हारे साथ! 💛 थोड़ा और बताओ, या मुझसे कहो गूगल खोलो, यूट्यूब चलाओ, जोक सुनाओ, या वेबसाइट बनाओ — मुझे मदद करना बहुत पसंद है।");
+          }
+          reply(ans);
+        }
+
+        function onWake(extra, heardText){
+          lastWakeAt = Date.now();
+          wakeState = "awake";
+          setWakePill("awake", "Awake — listening");
+          setMood("excited", memory.happiness + 6);
+          wakeStatus("Buddy is awake! 🎉 Tell him what to do — “Open Google…”, “Make a website…”, “Tell me a joke…”");
+          if (extra && extra.trim().length > 2){
+            handleVoiceCommand(extra.trim());
+            return;
+          }
+          var wakeLang = detectLangForText(heardText || "", wakeCurrentLang);
+          var greeting = L(wakeLang,
+            "Hey! I'm here, my friend — I was just waiting to hear your voice and it made me so happy! 💛 What happened? Tell me, how can I help you?",
+            "Hey! Main aa gaya, mere dost — main bas tumhari awaaz ka intezaar kar raha tha, sun kar dil khush ho gaya! 💛 Kya hua? Batao, main tumhari kya madad karun?",
+            "ہے! میں آ گیا، میرے دوست — میں بس تمہاری آواز کا انتظار کر رہا تھا، سن کر دل خوش ہو گیا! 💛 کیا ہوا؟ بتاؤ، میں تمہاری کیا مدد کروں؟",
+            "हे! मैं आ गया, मेरे दोस्त — मैं बस तुम्हारी आवाज़ का इंतज़ार कर रहा था, सुनकर दिल खुश हो गया! 💛 क्या हुआ? बताओ, मैं तुम्हारी क्या मदद करूँ?");
+          /* Show the warm greeting in chat too, so the feeling is visible even if sound is off */
+          try { addMsg("ai", greeting); } catch(e){}
+          speak(greeting, wakeLang.tts);
+          clearTimeout(wakeAwakeTimer);
+          wakeAwakeTimer = setTimeout(function(){
+            if (wakeState === "awake"){
+              wakeState = "waiting";
+              setWakePill("on", "Listening");
+              setMood("happy", memory.happiness);
+              wakeStatus("Listening for Hey Buddy… say “Hey Buddy” any time.");
+            }
+          }, 14000);
+        }
+
+        function scheduleWakeRotate(){
+          clearTimeout(wakeRotateTimer);
+          if (!isWakeAuto() || !wakeOn) return;
+          /* Rotate to the next language every few seconds so English, Urdu and Hindi
+             all get a turn without the user touching the selector. Browsers only
+             allow one recognition language at a time — fast rotation is how we
+             auto-detect across all three. */
+          var delay = (wakeState === "awake") ? 7000 : 3800;
+          wakeRotateTimer = setTimeout(function(){
+            if (!wakeOn || wakeSpeaking || wakeSuspended || callOpen || !wakeRecogActive) return;
+            /* Stop the current recognizer — onend will restart it with the next language */
+            try { if (wakeRecog) wakeRecog.stop(); } catch(e){}
+          }, delay);
+        }
+        function startWakeRecog(){
+          if (!wakeOn || wakeSpeaking || wakeSuspended || callOpen || wakeRecogActive || !Recog) return;
+          var r;
+          try { r = new Recog(); } catch(e){ return; }
+          wakeRecog = r;
+          r.continuous = true;
+          r.interimResults = true;
+          var thisLang = nextWakeLang();
+          r.lang = thisLang;
+          r.onstart = function(){
+            wakeRecogActive = true;
+            if (isWakeAuto()){
+              setWakePill(wakeState === "awake" ? "awake" : "on", wakeState === "awake" ? "Awake — listening" : "Auto · " + (WAKE_LANG_NAMES[thisLang] || thisLang));
+              if (wakeState === "waiting") wakeStatus("Auto listening in English, Urdu & Hindi… 👂 Now hearing: " + (WAKE_LANG_NAMES[thisLang] || thisLang) + " — say “Hey Buddy” in any language.");
+            }
+            scheduleWakeRotate();
+          };
+          r.onresult = function(e){
+            for (var i = e.resultIndex; i < e.results.length; i++){
+              var res = e.results[i];
+              for (var j = 0; j < res.length; j++){
+                var txt = (res[j] && res[j].transcript) ? res[j].transcript.trim() : "";
+                if (!txt) continue;
+                if (wakeState === "waiting"){
+                  var m = txt.match(WAKE_RE);
+                  if (m && (Date.now() - lastWakeAt > 2500)){
+                    wakeHeard(txt);
+                    clearTimeout(wakeRotateTimer);
+                    var extra = txt.slice(m.index + m[0].length).replace(/^[\s,.:;!؟?\-]+/, "");
+                    onWake(extra, txt);
+                    return;
+                  }
+                } else if (wakeState === "awake" && res.isFinal){
+                  if (WAKE_RE.test(txt) && stripWake(txt).length < 3) return; /* just the wake word again */
+                  wakeHeard(txt);
+                  clearTimeout(wakeRotateTimer);
+                  handleVoiceCommand(txt);
+                  return;
+                }
+              }
+            }
+          };
+          r.onend = function(){
+            wakeRecogActive = false;
+            clearTimeout(wakeRotateTimer);
+            if (wakeOn && !wakeSpeaking && !wakeSuspended && !callOpen){
+              clearTimeout(wakeRestartTimer);
+              wakeRestartTimer = setTimeout(startWakeRecog, 280);
+            }
+          };
+          r.onerror = function(ev){
+            wakeRecogActive = false;
+            clearTimeout(wakeRotateTimer);
+            if (ev && ev.error === "not-allowed"){
+              wakeOn = false;
+              updateWakeBtn();
+              wakeStatus("Microphone is blocked. Tap the lock icon in the address bar → Site settings → Microphone → Allow, then turn Always Listening ON again.");
+              setWakePill("off", "Mic blocked");
+              return;
+            }
+            if (ev && ev.error === "language-not-supported"){
+              /* This device lacks one language pack — skip it and keep rotating the others */
+              if (wakeOn && !wakeSpeaking && !wakeSuspended && !callOpen){
+                clearTimeout(wakeRestartTimer);
+                wakeRestartTimer = setTimeout(startWakeRecog, 300);
+              }
+              return;
+            }
+            if (wakeOn && !wakeSpeaking && !wakeSuspended && !callOpen){
+              clearTimeout(wakeRestartTimer);
+              wakeRestartTimer = setTimeout(startWakeRecog, 500);
+            }
+          };
+          try { r.start(); } catch(e){ wakeRecogActive = false; }
+        }
+        function stopWakeRecog(){
+          clearTimeout(wakeRestartTimer);
+          clearTimeout(wakeRotateTimer);
+          if (wakeRecog){ try { wakeRecog.stop(); } catch(e){} }
+          wakeRecogActive = false;
+        }
+        function pauseWakeForSpeech(){
+          if (!wakeOn) return;
+          wakeSpeaking = true;
+          clearTimeout(wakeResumeTimer);
+          stopWakeRecog();
+        }
+        function resumeWakeAfterSpeech(){
+          if (!wakeOn) return;
+          clearTimeout(wakeResumeTimer);
+          wakeResumeTimer = setTimeout(function(){
+            wakeSpeaking = false;
+            startWakeRecog();
+          }, 650);
+        }
+        function updateWakeBtn(){
+          var btn = $("wakeToggleBtn");
+          btn.textContent = wakeOn ? "🎙️ Hey Buddy — Always Listening: ON" : "🎙️ Hey Buddy — Always Listening: OFF";
+          btn.classList.toggle("on", wakeOn);
+          btn.setAttribute("aria-pressed", wakeOn ? "true" : "false");
+          if (!wakeOn) setWakePill("off", "Off");
+        }
+        $("wakeToggleBtn").addEventListener("click", function(){
+          if (!Recog){
+            wakeStatus("Sorry — voice listening isn't supported in this browser. Please open AI Buddy in Chrome on your phone or Chromebook, then tap the button again. (Typing and Call Buddy still work!)");
+            setWakePill("off", "Not supported");
+            return;
+          }
+          wakeOn = !wakeOn;
+          updateWakeBtn();
+          if (wakeOn){
+            voiceOn = true; $("voiceToggle").checked = true;
+            wakeLangIdx = 0;
+            setMood("listening", memory.happiness);
+            setWakePill("on", isWakeAuto() ? "Auto · English" : "Listening");
+            wakeStatus(isWakeAuto()
+              ? "Auto listening in English, Urdu & Hindi… 👂 Say “Hey Buddy” in any language — if the browser asks, tap “Allow” for the microphone. Buddy will reply warmly in your language."
+              : "Listening for Hey Buddy… 👂 Say “Hey Buddy” — if the browser asks, tap “Allow” for the microphone.");
+            startWakeRecog();
+            setTimeout(function(){
+              if (wakeOn && !wakeRecogActive) startWakeRecog();
+            }, 900);
+          } else {
+            wakeState = "waiting";
+            clearTimeout(wakeAwakeTimer);
+            stopWakeRecog();
+            setMood("happy", memory.happiness);
+            wakeStatus("Always Listening is off. Tap the big button any time to turn it back on.");
+            wakeHeard("");
+          }
+        });
+        $("wakeLang").addEventListener("change", function(){
+          wakeLangIdx = 0;
+          if (isWakeAuto()){
+            wakeStatus("Auto mode: Buddy will rotate English, Urdu and Hindi and reply in the language you speak. ✨");
+          } else {
+            wakeStatus("Listening in " + (WAKE_LANG_NAMES[$("wakeLang").value] || "one language") + " only. Switch back to Auto for all three languages.");
+          }
+          if (wakeOn){ stopWakeRecog(); setTimeout(startWakeRecog, 350); }
+        });
+        document.querySelectorAll(".hf-chip").forEach(function(chip){
+          chip.addEventListener("click", function(){ handleVoiceCommand(chip.getAttribute("data-cmd")); });
+        });
+        /* Keep the wake listener out of the way during a voice call, then bring it back */
+        $("startCallBtn").addEventListener("click", function(){ if (wakeOn){ wakeSuspended = true; stopWakeRecog(); } });
+        $("endCallBtn").addEventListener("click", function(){
+          wakeSuspended = false;
+          if (wakeOn) setTimeout(startWakeRecog, 900);
         });
 
         setMood("happy", 72);
