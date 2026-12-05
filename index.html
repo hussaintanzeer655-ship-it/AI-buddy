@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiIzEwMTYxMyIsImRlc2NyaXB0aW9uIjoiWW91ciBmcmllbmRseSBBSSBoZWxwZXIg4oCUIGNoYXQsIHZvaWNlIGNhbGxzLCBzY3JlZW4gc2hhcmluZyBhbmQgYSB3ZWJzaXRlIGJ1aWxkZXIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJpY29ucyI6W3sicHVycG9zZSI6ImFueSIsInNpemVzIjoiMTkyeDE5MiIsInNyYyI6Imljb24tMTkyLnBuZyIsInR5cGUiOiJpbWFnZS9wbmcifSx7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoibWFza2FibGUiLCJzaXplcyI6IjUxMng1MTIiLCJzcmMiOiJpY29uLTUxMi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn1dLCJuYW1lIjoiQUkgQnVkZHkiLCJzY29wZSI6Ii4uLyIsInNob3J0X25hbWUiOiJBSSBCdWRkeSIsInN0YXJ0X3VybCI6Ii4uLyIsInRoZW1lX2NvbG9yIjoiIzBlN2E2MyJ9" />
+    <meta name="theme-color" content="#0e7a63" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="AI Buddy" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAFSUlEQVR4nO3dP3ITSRiG8QY2JiDGwQYQcAOfhxOQcgmO5RsQsAGBifcGW7VBV01NSfPKY2m+/t6v9fxqA2AN6j/PtMYyyG/ef//agC1vswcAX8QBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0V/YA0vx5/LXzIz8+fQ4dia07imN/DZd/4/20MnkcVwex88+cO5Q544ho4vIDTVnJbHEMy2LzcSdLZJ44srI4H8M0icwQh0MWa9MkUjsOtyzWJkikahzOWayVTqTkK6RVyliUG3BXL46iC11x2JWeViqu71q5p5gyJ0f1MhaFJlIjjkILukeV6RSIo8pSvkqJSbnHUWIRr+M/Nes4/JfvRuYT9I3DfOGO4jxN0zicl+xwtpN1jMN2seJ4TtkuDs9lGsBw4nZxwIdXHIZXz0hu0zeKw21pUlgtgkscVouSy2cpXOKAIYs4fK4VEyYLYhEHPOXHYXKVuHFYlvw4YCs5Dofrw1b64nByQMqMI/3K8Je7RJwckNLi4NjYKXGhODkgEQeknDh4TnmVrOWq9M8hL/jy7Xn9058/Hu5tABFmeFo52ZjNX5l7AEHKx6G2Ydj2pA8gTkIcBz6Drjfg+Z/f/b/N/xtkeYjzRz92ACm3HYVPjpMyNn8c2se6jM1Hjx5AtMJxIFrVOPZfkUHXbvoABqgax4mHT39v/vgeHj3O6Nc54m6scndlwKP/efw1+C2jJjk5EIE4IBEHJOKAVDWO/V/ZCvoaWPoABqgaBwYoHMeeKzL0qk0fQLTCcbSXln7AxqQPIFTtOJregGEbkz6AOOXjaFvbMHhj0gcQZJK/Jpi+GekDiDDDyYEgxAFpdByFvhWNm/FLx8kBqcAN6b9P/61/+uHxXdZIblRuItZxnKzm+hf9V3at6ERM49hczfMPcF7ZrvREEu45uCe9QsqiOd6Qvni1XfGRKapPxDEOmCAOSDlxXH4G3X935nkftzhqIll3aZwckEw/le1X0oXbNPMzY1F6Im/ef/+a9dg7//VbuRcWlesmkviZv+nJsVa3hhPlJpIZx8enzxFv5JL19276AI599NwXDCe5IfV5m4Mv3559BnOj5DgiroyUvYl40PSvM0xyclj9FU6rwdwiP46jro/1liS+1eRRZaQfG80hjiDpbzU5gczXOdaO+rTlfKviDvm4x3I4Ntp8J8f59gx7w7hpbjUWLidHC3vz2sVRmxf6hzebY6NZxdHi++iu28jD/8BNPmU0tzja0W83+OJzyuV9vfG3v5ZVGa3E11Zu8fPHw+UNvuWOZL6bjBN2J0cLe6/So+5Mg5pwOzaaZxwt8r1sPY8KwzKabRxtyDeR2BPKgOcOzzKacxztPr4VnG0ZzfxFMOeFO4T5BK3jaPbLdwv/qbnH0Sos4hVKTKpAHK3IUu5XZTo14mh1FvRFhSZS6RXSvqx1P4UplEVX5uRYlFviruKw68XRCi50uQF3lZ5W1qo8xRTNoqsaR+ecSOksutpxdG6JTJBFN0McnUMi02TRzRNHl5XIZFl0s8XRLVsVXcmUTSzmjGOx3ryjQpk7iLXJ41g72dT9rdxPDSfuKI4Td7vl+5V8hRRjEAck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oBEHJCIAxJxQCIOSMQBiTggEQck4oD0P3S1zS3gDlGUAAAAAElFTkSuQmCC" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAFpklEQVR4nO3dP5IbRRiG8TYQOyDGAQEEvoHP4xM49SU4lm9AgAMHS8wNqCKYqqmpkSxG+053v+83zy8y60XqP496JK1q/ebt548NeK0fZg8A2QgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoLkp9kDcPH3h7+e+v5fvvzeaSRZrhvQs8U8/t8v29O1AhKjOXjLl4rpEgH16+bx3V2hpOIBDU7n7r3XzqhsQHPT2aqdUcGAfNLZqppRqYA809mql1GRgPzT2aqUUYV3orPqWYUOeyf7BErfgwJHUfAJlF7PKnoikSdQ9IrflXsU5Z1A9epZJU4tLKDEJX5K3ASTAopb3NfJmmZMQFnLKgqabEZAQQt6lpQpBwSUspSni5i4e0ARi9iP//StA/JfvgHMF8E3IPOFG8l5KXwDQgTTgJwfc1PYLohjQLaLNZfnstgF5LlMJgwXxy4gZPEKyPAR5sZtibwCQhyjgNweW7asFsolIKtF8eezXC4BIZRFQD6PpyAmi2YREHIRECTzAzI5ihM5LN38gBBtckAOj6Fo0xeQEwgSAoJkZkDTj98a5i5j5C9XOOL9p5f1z3/+8e7iw+inYEDbPdt+ZfD+mQyjt2rPgW637chfVR3GANMC6nHl3u7Ny9dvL1+/PfiGfsYPY+LToDon0G7bdn+4+22FhzFMnYBWu9263bxLDaO3ggFhpCIBba8I7377dftXu/9sPS8fJsMYaU5AvZ/0rbt1u20jjRzGrOfRBd8HWsxNZ2UyjH6KXMIwCwFBQkCQFAnoqR8w9ftplMkwRioSEGYhIEjqBHTwitD7wmEyjGHqBNQO7MqYbTMZxhilAmoP92bktpkMY4CC70QvOzT9s6Qmw+itYEALk90yGUY/1S5hGIyAIJkTUOI/Dmpu1pJyAkGS9CT6ny//7r7y84cfp4zkXNHzygjodom3Xw9a7p0C8wq4hH1vlY9/g6ca85oW0MEnfQcXMWKtt86d18QXJdYn0FNZBDVUaV7WAcEfAUEyMyDeTjzF3GW0PoGeeh0b8aJ3UWle1gG1w8tnvsq3ysxrckBHjt//XUT/Vb7rlHlNfxqQ8U70spTRb/nfVWBeb95+/jh7DPy61leafvy0lBPoFdbPks79TGDJX6y5VTAgw9+7Y1JzDxavwroexRN76nrXDtevZhLQuW4f5VMaur3TesdP8wnI5PGUwme5LF6FrU58OXb31BlzBvS+a596ms8JdLq7GzbgWjYx3Cm8TqB29ntC3yumx46OuS+r46cVPoEW39u8959eTjyNHtxa4bNnYXcCtQ5vTD9uRdnjfrd8l9vx0zwDasMbWh3Z8hNv6imG9TTbgFr/f86nnx6XLc96WskfZTxw+ytXetz+pfieQK3zT+nPzahrOrbHTzMPqA35pIdS0oAjx7me5h9QG/tpoSMxjbxOmdfTIgJqV/3EmX89LeWNxIilPFfKlDMCajkLeoqgycYE1KKWVZE1zaSAWtrivkLcBMMCaoFLfFzi1CLfiV4WutJLs8R0Fnkn0Cp30XeiJxJ5Aq3Sj6LodBbBJ9AqdBtCh72TfQKtso6iGuksigS08M+oUjqLUgEtPDOql86iYEALn4yqprMoG9Bibka101kUD2ixbuSYkq7QzeoSAa22W3tuTJeKZutaAW3ttvzZni5bzM51A9ohiNep8E40JiIgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEj+A6Xr8mv+Yd9MAAAAAElFTkSuQmCC" />
+    <link rel="icon" href="data:," />
+    <title>AI Buddy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f4f1ea; --bg2:#ece7db; --surface:#fffdf8; --surface2:#f7f3ea;
+        --ink:#1c2420; --ink2:#4c5a53; --line:#ddd5c3;
+        --teal:#0e7a63; --teal-deep:#0a5c4b; --teal-soft:#dff0e9;
+        --amber:#e8a020; --amber-soft:#fdf0d3; --coral:#e4572e;
+        --bubble-me:#0e7a63; --bubble-me-ink:#ffffff;
+        --bubble-ai:#ffffff; --bubble-ai-ink:#1c2420;
+        --shadow:0 10px 30px rgba(28,36,32,.10);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101613; --bg2:#0b0f0d; --surface:#182019; --surface2:#1f2a20;
+          --ink:#eef3ec; --ink2:#a9b8ac; --line:#2e3d31;
+          --teal:#2fbf9b; --teal-deep:#25a583; --teal-soft:#173a30;
+          --amber:#f2b33d; --amber-soft:#3a2f14; --coral:#ff7a52;
+          --bubble-me:#0e7a63; --bubble-me-ink:#ffffff;
+          --bubble-ai:#212d23; --bubble-ai-ink:#eef3ec;
+          --shadow:0 10px 30px rgba(0,0,0,.45);
+        }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Outfit",system-ui,sans-serif; background:var(--bg); color:var(--ink);
+        -webkit-font-smoothing:antialiased; line-height:1.5;
+      }
+      button,[role="button"],select,input,textarea{font-family:inherit}
+      button,select{ min-height:44px; }
+      input,textarea{ min-height:44px; }
+      .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 64px}
+
+      /* ---------- Buddy header ---------- */
+      .buddy-head{
+        display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+        background:var(--surface);border:1px solid var(--line);border-radius:24px;
+        padding:20px 22px;box-shadow:var(--shadow);
+      }
+      .avatar{
+        width:104px;height:104px;flex:0 0 auto;border-radius:50%;
+        background:radial-gradient(circle at 35% 30%, #ffd98a, var(--amber) 68%);
+        display:grid;place-items:center;position:relative;
+        box-shadow:inset 0 -10px 18px rgba(0,0,0,.12), 0 8px 20px rgba(232,160,32,.35);
+      }
+      .avatar svg{width:84px;height:84px}
+      .pulse-ring{position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--teal);opacity:.0;pointer-events:none}
+      .speaking .pulse-ring{animation:pulse 1.1s ease-out infinite}
+      @keyframes pulse{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+      @media (prefers-reduced-motion: reduce){ .speaking .pulse-ring{animation:none} .blink{animation:none!important} }
+      .blink{transform-origin:center;animation:blink 4.6s infinite}
+      @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+      .head-text{flex:1 1 260px;min-width:0}
+      .head-text h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+      .head-text p{margin:0;color:var(--ink2);font-size:16px;max-width:56ch}
+      .status-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .chip{
+        display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;
+        background:var(--surface2);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);
+        min-height:36px;
+      }
+      .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:0 0 auto}
+      .chip.mood{background:var(--amber-soft);border-color:transparent}
+      .head-actions{display:flex;flex-direction:column;gap:10px}
+      .btn{
+        appearance:none;border:0;cursor:pointer;border-radius:14px;padding:12px 20px;
+        font-size:15.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        transition:transform .12s ease, background .15s ease;text-decoration:none;
+      }
+      .btn:active{transform:scale(.97)}
+      .btn-call{background:var(--teal);color:#fff}
+      .btn-call:hover{background:var(--teal-deep)}
+      .btn-ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+      .btn-amber{background:var(--amber);color:#231a02}
+      .btn svg{width:19px;height:19px;flex:0 0 auto}
+
+      /* ---------- Tabs ---------- */
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+      .tab{
+        border:1px solid var(--line);background:var(--surface);color:var(--ink2);
+        border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;
+      }
+      .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .panel{display:none}
+      .panel.active{display:block}
+
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+      .card-pad{padding:20px}
+      h2{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;margin:0 0 6px;font-weight:800}
+      h3{font-family:"Bricolage Grotesque",sans-serif;font-size:18px;margin:0 0 6px;font-weight:700}
+      .sub{color:var(--ink2);margin:0 0 16px;font-size:15px}
+
+      /* ---------- Chat ---------- */
+      .chat-layout{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:900px){ .chat-layout{grid-template-columns:1.5fr 1fr} }
+      .chat-box{display:flex;flex-direction:column;height:560px;max-height:72vh}
+      .messages{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+      .msg{max-width:86%;padding:12px 16px;border-radius:18px;font-size:15.5px;overflow-wrap:anywhere;white-space:pre-wrap}
+      .msg.ai{background:var(--bubble-ai);color:var(--bubble-ai-ink);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+      .msg.me{background:var(--bubble-me);color:var(--bubble-me-ink);border-bottom-right-radius:6px;align-self:flex-end}
+      .msg .who{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.65;margin-bottom:4px}
+      .typing{align-self:flex-start;color:var(--ink2);font-size:14px;padding:4px 8px;display:none}
+      .typing.on{display:block}
+      .composer{border-top:1px solid var(--line);padding:12px;display:flex;gap:9px;align-items:flex-end}
+      .composer textarea{
+        flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+        font-size:16px;background:var(--surface2);color:var(--ink);max-height:110px;
+      }
+      .icon-btn{
+        width:48px;height:48px;flex:0 0 auto;border-radius:14px;border:1px solid var(--line);
+        background:var(--surface2);color:var(--ink);cursor:pointer;display:grid;place-items:center;
+      }
+      .icon-btn svg{width:21px;height:21px}
+      .icon-btn.send{background:var(--teal);border-color:var(--teal);color:#fff}
+      .icon-btn.listening{background:var(--coral);border-color:var(--coral);color:#fff}
+      .quick-row{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px}
+      .quick{
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+        padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:38px;
+      }
+      .quick:hover{border-color:var(--teal);color:var(--teal)}
+      .side-stack{display:flex;flex-direction:column;gap:16px}
+      .feel-meter{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+      .feel-fill{height:100%;width:70%;background:linear-gradient(90deg,var(--amber),var(--teal));transition:width .6s ease}
+      .feel-note{font-size:14px;color:var(--ink2);margin:4px 0 0}
+      .can-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:15px}
+      .can-list li{display:flex;gap:10px;align-items:flex-start}
+      .can-list svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:var(--teal)}
+      .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+      .toggle-row:first-of-type{border-top:0}
+      .switch{position:relative;width:52px;height:30px;flex:0 0 auto;display:inline-block}
+      .switch input{
+        appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;
+        border-radius:99px;background:var(--line);transition:background .2s;border:0;padding:0;min-height:0;
+      }
+      .switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+      .switch input:checked{background:var(--teal)}
+      .switch input:checked::after{left:25px}
+      .switch input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+      /* ---------- Call overlay ---------- */
+      .call-overlay{
+        position:fixed;inset:0;z-index:60;background:rgba(10,16,13,.96);color:#f2f5f0;
+        display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;
+      }
+      .call-overlay.open{display:flex}
+      .call-overlay .avatar{width:150px;height:150px}
+      .call-overlay .avatar svg{width:118px;height:118px}
+      .call-name{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;margin:0}
+      .call-status{color:#b9c8bc;font-size:16px;margin:0;min-height:24px;max-width:52ch}
+      .call-timer{font-family:"JetBrains Mono",monospace;font-size:15px;color:#8fa695}
+      .wave{display:flex;gap:5px;align-items:flex-end;height:34px}
+      .wave span{width:5px;border-radius:3px;background:var(--teal);height:8px}
+      .call-overlay.speaking .wave span{animation:wv 0.9s ease-in-out infinite}
+      .wave span:nth-child(2){animation-delay:.12s}.wave span:nth-child(3){animation-delay:.24s}
+      .wave span:nth-child(4){animation-delay:.36s}.wave span:nth-child(5){animation-delay:.48s}
+      @keyframes wv{0%,100%{height:8px}50%{height:32px}}
+      @media (prefers-reduced-motion: reduce){ .call-overlay.speaking .wave span{animation:none} }
+      .call-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+      .call-btn{width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:#263129;color:#fff}
+      .call-btn svg{width:26px;height:26px}
+      .call-btn.end{background:var(--coral)}
+      .call-btn.on{background:var(--teal)}
+      .call-hint{font-size:13.5px;color:#8fa695;max-width:46ch;margin:0}
+
+      /* ---------- Screen share ---------- */
+      .screen-video{width:100%;border-radius:14px;background:#0c100d;aspect-ratio:16/9;object-fit:contain;display:none}
+      .screen-video.on{display:block}
+      .screen-empty{
+        border:1.5px dashed var(--line);border-radius:14px;padding:28px 18px;text-align:center;color:var(--ink2);font-size:15px;
+      }
+      .notice{border-radius:14px;padding:13px 16px;font-size:14.5px;margin-top:14px;display:none}
+      .notice.show{display:block}
+      .notice.warn{background:var(--amber-soft);color:var(--ink)}
+      .notice.ok{background:var(--teal-soft);color:var(--ink)}
+
+      /* ---------- Builder ---------- */
+      .builder-layout{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:980px){ .builder-layout{grid-template-columns:400px 1fr} }
+      label.f-label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 6px}
+      label.f-label:first-child{margin-top:0}
+      .f-input,.f-select{
+        width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:16px;
+        background:var(--surface2);color:var(--ink);
+      }
+      textarea.f-input{resize:vertical;min-height:74px}
+      .chip-pick{display:flex;gap:8px;flex-wrap:wrap}
+      .pick{
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+        padding:9px 15px;font-size:14px;font-weight:600;cursor:pointer;min-height:42px;
+      }
+      .pick[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+      .swatches{display:flex;gap:10px;flex-wrap:wrap}
+      .swatch{width:46px;height:46px;border-radius:14px;border:2.5px solid transparent;cursor:pointer;padding:0}
+      .swatch[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.06)}
+      .preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+      .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+      .seg button{border:0;background:transparent;color:var(--ink2);border-radius:9px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+      .seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.14)}
+      #sitePreview{width:100%;height:520px;border:1px solid var(--line);border-radius:14px;background:#fff}
+      #sitePreview.phone{width:min(380px,100%);margin:0 auto;display:block}
+      #codeView{
+        display:none;width:100%;max-width:100%;height:520px;overflow:auto;background:#101613;color:#cfe8d8;
+        border-radius:14px;padding:16px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;
+      }
+      .builder-layout>*,.chat-layout>*,.tools-grid>*,.install-grid>*,.side-stack>*{min-width:0}
+      .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+      /* ---------- Tools ---------- */
+      .tools-grid{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:860px){ .tools-grid{grid-template-columns:1fr 1fr} }
+      .tool-out{
+        background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+        font-size:15px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;display:none;
+      }
+      .tool-out.show{display:block}
+
+      /* ---------- Install ---------- */
+      .steps{list-style:none;counter-reset:step;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .steps li{counter-increment:step;display:flex;gap:13px;align-items:flex-start;font-size:15.5px}
+      .steps li::before{
+        content:counter(step);flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+        background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px;margin-top:1px;
+      }
+      .install-grid{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:860px){ .install-grid{grid-template-columns:1fr 1fr} }
+      footer{margin-top:34px;text-align:center;color:var(--ink2);font-size:13.5px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= BUDDY HEADER ================= -->
+      <header class="buddy-head" id="buddyHead">
+        <div class="avatar" aria-hidden="true">
+          <span class="pulse-ring"></span>
+          <svg viewBox="0 0 100 100" role="img" aria-label="AI Buddy face">
+            <g class="blink">
+              <circle cx="34" cy="42" r="6.5" fill="#22301f"/>
+              <circle cx="66" cy="42" r="6.5" fill="#22301f"/>
+              <circle cx="36.5" cy="39.5" r="2.2" fill="#fff"/>
+              <circle cx="68.5" cy="39.5" r="2.2" fill="#fff"/>
+            </g>
+            <path id="mouthPath" d="M34 64 Q50 78 66 64" stroke="#22301f" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="20" cy="58" r="6" fill="#f0913c" opacity=".55"/>
+            <circle cx="80" cy="58" r="6" fill="#f0913c" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="head-text">
+          <h1>AI Buddy</h1>
+          <p>Your friendly helper with a brain and feelings. Chat with him, call him, show him your screen, ask him for help with your work — or tell him to build you a website and watch it live.</p>
+          <div class="status-row">
+            <span class="chip"><span class="dot"></span> Online &amp; ready</span>
+            <span class="chip mood">Feeling: <span id="moodLabel">Happy 😊</span></span>
+            <span class="chip" id="memoryChip">Say “my name is…” and Buddy will remember it</span>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button class="btn btn-amber" id="installAppBtn" style="font-size:17px;padding:15px 24px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            Install App
+          </button>
+          <button class="btn btn-call" id="startCallBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call Buddy
+          </button>
+          <button class="btn btn-ghost" id="headBuilderBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Build a website
+          </button>
+        </div>
+      </header>
+
+      <!-- ================= TABS ================= -->
+      <nav class="tabs" role="tablist" aria-label="AI Buddy sections">
+        <button class="tab" role="tab" aria-selected="true" data-tab="chat">💬 Chat</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="builder">🌐 Website Builder</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="screen">🖥️ Share Screen</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="tools">🧰 Work Tools</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="install">📱 Install App</button>
+      </nav>
+
+      <!-- ================= CHAT PANEL ================= -->
+      <section class="panel active" id="panel-chat" role="tabpanel">
+        <div class="chat-layout">
+          <div class="card chat-box">
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <div class="typing" id="typing">Buddy is thinking…</div>
+            <div class="quick-row" id="quickRow">
+              <button class="quick">How are you feeling?</button>
+              <button class="quick">Tell me a joke</button>
+              <button class="quick">Build me a website</button>
+              <button class="quick">Give me a business idea</button>
+              <button class="quick">What can you do?</button>
+              <button class="quick">Motivate me</button>
+            </div>
+            <div class="composer">
+              <button class="icon-btn" id="micBtn" aria-label="Talk to Buddy with your voice" title="Talk with your voice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </button>
+              <textarea id="chatInput" rows="1" placeholder="Type a message to Buddy…" aria-label="Message to Buddy"></textarea>
+              <button class="icon-btn send" id="sendBtn" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="card card-pad">
+              <h3>Buddy's feelings</h3>
+              <div class="feel-meter"><div class="feel-fill" id="feelFill"></div></div>
+              <p class="feel-note" id="feelNote">Buddy feels happy and excited to meet you. Talk kindly and his happiness grows — ask how he feels any time.</p>
+              <div class="toggle-row">
+                <span><strong>Buddy speaks his replies</strong><br/><span style="color:var(--ink2);font-size:13.5px">Hear his voice out loud</span></span>
+                <label class="switch"><input type="checkbox" id="voiceToggle" aria-label="Buddy speaks his replies" /></label>
+              </div>
+              <div class="toggle-row">
+                <span><strong>Screen share</strong><br/><span style="color:var(--ink2);font-size:13.5px">Show Buddy what you see</span></span>
+                <button class="btn btn-ghost" id="sideShareBtn" style="padding:8px 14px;min-height:40px;font-size:14px">Share</button>
+              </div>
+            </div>
+            <div class="card card-pad">
+              <h3>What Buddy can do</h3>
+              <ul class="can-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Chat, answer questions &amp; do simple maths — try “12 × 8”</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Voice call — tap Call Buddy and talk out loud</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Build real websites with a live preview you can download</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Help with work: names, captions, summaries &amp; ideas</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Feelings — his mood changes with your conversation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BUILDER PANEL ================= -->
+      <section class="panel" id="panel-builder" role="tabpanel">
+        <div class="builder-layout">
+          <div class="card card-pad">
+            <h2>Website Builder</h2>
+            <p class="sub">Describe the website you want in your own words — Buddy writes the complete professional code (hero, about, services, gallery, prices, testimonials, FAQ and contact) and shows it live. Download the file and it's yours to put online anywhere.</p>
+
+            <label class="f-label" for="descInput">Describe your website</label>
+            <textarea class="f-input" id="descInput" style="min-height:88px" placeholder="e.g. A website for my pizza restaurant in Kuala Lumpur called Slice House, cheap prices, home delivery">A professional business website with friendly service and fair prices</textarea>
+            <div class="btn-row" style="margin-top:10px">
+              <button class="btn btn-call" id="descBuildBtn" style="flex:1">✨ Generate my website from this</button>
+            </div>
+            <p class="feel-note">…or fine-tune it below — every change rebuilds the preview instantly.</p>
+
+            <label class="f-label" for="bizName">Website / business name</label>
+            <input class="f-input" id="bizName" type="text" placeholder="e.g. Hassan Web Studio" value="My Awesome Website" />
+
+            <label class="f-label" for="bizTag">Short line about it</label>
+            <input class="f-input" id="bizTag" type="text" placeholder="e.g. Beautiful websites for small businesses" value="Made with AI Buddy — fast, friendly and beautiful." />
+
+            <label class="f-label">Type of website</label>
+            <div class="chip-pick" id="typePick">
+              <button class="pick" data-type="business" aria-pressed="true">Business</button>
+              <button class="pick" data-type="portfolio" aria-pressed="false">Portfolio</button>
+              <button class="pick" data-type="shop" aria-pressed="false">Online Shop</button>
+              <button class="pick" data-type="restaurant" aria-pressed="false">Restaurant</button>
+              <button class="pick" data-type="game" aria-pressed="false">Game</button>
+            </div>
+
+            <label class="f-label">Colour theme</label>
+            <div class="swatches" id="themePick">
+              <button class="swatch" data-theme="teal" aria-pressed="true" style="background:#0e7a63" aria-label="Teal theme"></button>
+              <button class="swatch" data-theme="sunset" aria-pressed="false" style="background:#e4572e" aria-label="Sunset theme"></button>
+              <button class="swatch" data-theme="royal" aria-pressed="false" style="background:#3b4a8f" aria-label="Royal theme"></button>
+              <button class="swatch" data-theme="berry" aria-pressed="false" style="background:#a4133c" aria-label="Berry theme"></button>
+              <button class="swatch" data-theme="charcoal" aria-pressed="false" style="background:#23272b" aria-label="Charcoal theme"></button>
+            </div>
+
+            <label class="f-label">Sections to include</label>
+            <div class="chip-pick" id="sectionPick">
+              <button class="pick" data-sec="about" aria-pressed="true">About</button>
+              <button class="pick" data-sec="services" aria-pressed="true">Services / Items</button>
+              <button class="pick" data-sec="gallery" aria-pressed="true">Gallery</button>
+              <button class="pick" data-sec="pricing" aria-pressed="true">Pricing</button>
+              <button class="pick" data-sec="reviews" aria-pressed="true">Reviews</button>
+              <button class="pick" data-sec="faq" aria-pressed="true">FAQ</button>
+              <button class="pick" data-sec="contact" aria-pressed="true">Contact</button>
+            </div>
+
+            <label class="f-label" for="bizAbout">About text (Buddy writes one if you leave this empty)</label>
+            <textarea class="f-input" id="bizAbout" placeholder="Tell visitors what you do…"></textarea>
+
+            <div class="btn-row">
+              <button class="btn btn-call" id="generateBtn" style="flex:1">✨ Build my website</button>
+            </div>
+            <p class="feel-note">Every change rebuilds the preview instantly.</p>
+          </div>
+
+          <div class="card card-pad">
+            <div class="preview-head">
+              <h3 style="margin:0">Live preview</h3>
+              <div class="seg" role="tablist" aria-label="Preview mode">
+                <button id="segPreview" aria-selected="true">Preview</button>
+                <button id="segCode" aria-selected="false">Code</button>
+                <button id="segPhone" aria-selected="false">Phone size</button>
+              </div>
+            </div>
+            <iframe id="sitePreview" title="Your website live preview" sandbox="allow-scripts"></iframe>
+            <pre id="codeView" aria-label="Generated website code"></pre>
+            <div class="btn-row">
+              <button class="btn btn-amber" id="downloadSiteBtn">⬇ Download website file</button>
+              <button class="btn btn-ghost" id="copyCodeBtn">Copy code</button>
+              <span class="feel-note" id="copyNote" role="status"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SCREEN PANEL ================= -->
+      <section class="panel" id="panel-screen" role="tabpanel">
+        <div class="card card-pad">
+          <h2>Share your screen with Buddy</h2>
+          <p class="sub">Show Buddy what is on your screen — a game, a website, a problem you're stuck on. Your screen appears right here so you can look at it together while you chat or call.</p>
+          <div class="screen-empty" id="screenEmpty">Nothing shared yet.<br/>Tap the button below and pick the screen or window to show Buddy.</div>
+          <video class="screen-video" id="screenVideo" autoplay playsinline muted></video>
+          <div class="btn-row">
+            <button class="btn btn-call" id="shareBtn">🖥️ Start sharing my screen</button>
+            <button class="btn btn-ghost" id="stopShareBtn" style="display:none">Stop sharing</button>
+            <button class="btn btn-ghost" id="askAboutScreenBtn" style="display:none">Ask Buddy about this</button>
+          </div>
+          <div class="notice warn" id="screenWarn"></div>
+          <div class="notice ok" id="screenOk"></div>
+        </div>
+      </section>
+
+      <!-- ================= TOOLS PANEL ================= -->
+      <section class="panel" id="panel-tools" role="tabpanel">
+        <div class="tools-grid">
+          <div class="card card-pad">
+            <h3>🏷️ Caption &amp; hashtag maker</h3>
+            <p class="sub">For YouTube, Instagram or TikTok posts.</p>
+            <label class="f-label" for="capTopic">What is your post about?</label>
+            <input class="f-input" id="capTopic" type="text" placeholder="e.g. my new car game" />
+            <div class="btn-row"><button class="btn btn-call" id="capBtn">Make captions</button></div>
+            <div class="tool-out" id="capOut"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3>💡 Business name maker</h3>
+            <p class="sub">Catchy names for a shop, channel or website.</p>
+            <label class="f-label" for="nameTopic">What is the business about?</label>
+            <input class="f-input" id="nameTopic" type="text" placeholder="e.g. website design" />
+            <div class="btn-row"><button class="btn btn-call" id="nameBtn">Make names</button></div>
+            <div class="tool-out" id="nameOut"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3>📝 Text summariser</h3>
+            <p class="sub">Paste long text — Buddy picks out the key sentences.</p>
+            <label class="f-label" for="sumText">Your text</label>
+            <textarea class="f-input" id="sumText" style="min-height:110px" placeholder="Paste your text here…"></textarea>
+            <div class="btn-row"><button class="btn btn-call" id="sumBtn">Summarise it</button></div>
+            <div class="tool-out" id="sumOut"></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3>🎯 Day planner</h3>
+            <p class="sub">Tell Buddy your goal and he makes a simple step-by-step plan.</p>
+            <label class="f-label" for="planGoal">Your goal</label>
+            <input class="f-input" id="planGoal" type="text" placeholder="e.g. get my first website client" />
+            <div class="btn-row"><button class="btn btn-call" id="planBtn">Make my plan</button></div>
+            <div class="tool-out" id="planOut"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INSTALL PANEL ================= -->
+      <section class="panel" id="panel-install" role="tabpanel">
+        <div class="install-grid">
+          <div class="card card-pad">
+            <h2>Install the AI Buddy app</h2>
+            <p class="sub">Anyone who opens this website — on Android or iPhone — can install it on their phone. It gets its own icon on the home screen and opens full-screen like a real app. No Play Store, no App Store, no cost.</p>
+            <button class="btn btn-amber" id="installAppBtn2" style="width:100%;font-size:17.5px;padding:16px">
+              ⬇ Install App on this phone
+            </button>
+            <div class="notice ok" id="installNote"></div>
+            <h3 style="margin-top:22px">On Android</h3>
+            <ol class="steps">
+              <li>Tap the big <strong>Install App</strong> button above — if your browser shows an install box, tap <strong>Install</strong>.</li>
+              <li>No box? Tap Chrome's <strong>⋮ menu</strong> → <strong>“Install app”</strong> (or “Add to Home screen”).</li>
+              <li>The AI Buddy icon appears on the home screen. Tap it any time to open Buddy.</li>
+            </ol>
+            <h3 style="margin-top:22px">On iPhone</h3>
+            <ol class="steps">
+              <li>Open this website in <strong>Safari</strong>.</li>
+              <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+              <li>Scroll down and tap <strong>“Add to Home Screen”</strong>, then <strong>Add</strong>.</li>
+              <li>The AI Buddy icon appears on the home screen, just like an app.</li>
+            </ol>
+          </div>
+
+          <div class="card card-pad">
+            <h2>Send Buddy to your brother (or anyone!)</h2>
+            <p class="sub">Once AI Buddy is on your own website (GitHub steps below), send that link to your brother. He opens it on his phone — Android or iPhone — taps <strong>Install App</strong>, and Buddy is on his phone too. Everyone who visits can install it the same way.</p>
+            <label class="f-label" for="shareLinkInput">Your website link (after you put Buddy on GitHub)</label>
+            <input class="f-input" id="shareLinkInput" type="url" placeholder="https://yourname.github.io/ai-buddy/" />
+            <div class="btn-row">
+              <button class="btn btn-call" id="copyLinkBtn">Copy the link</button>
+              <a class="btn btn-ghost" id="waShareBtn" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+            </div>
+            <span class="feel-note" id="shareNote" role="status"></span>
+            <div class="notice warn show">Your link will look like <strong>https://yourname.github.io/ai-buddy/</strong> — yourname is your GitHub username. Type it in above once your site is live, then copy or send it.</div>
+          </div>
+
+          <div class="card card-pad">
+            <h2>Put AI Buddy on GitHub — free, step by step</h2>
+            <p class="sub">GitHub Pages hosts websites for free. Do this once, and your link works for everybody.</p>
+            <ol class="steps">
+              <li>Tap <strong>“Download the app file”</strong> below — you get one file called <strong>index.html</strong>. That file IS the whole AI Buddy app.</li>
+              <li>On <strong>github.com</strong>, sign in (or make a free account) and tap <strong>New repository</strong>. Name it <strong>ai-buddy</strong> and create it.</li>
+              <li>Inside the repository, tap <strong>“uploading an existing file”</strong> and upload your <strong>index.html</strong>. Tap <strong>Commit changes</strong>.</li>
+              <li>Open the repository's <strong>Settings → Pages</strong>. Under “Branch”, choose <strong>main</strong> and tap <strong>Save</strong>.</li>
+              <li>Wait about a minute. GitHub shows your live link: <strong>https://yourname.github.io/ai-buddy/</strong></li>
+              <li>Open that link on any phone and tap <strong>Install App</strong> — done! Send the link to your brother so he can install it too.</li>
+            </ol>
+            <div class="btn-row">
+              <button class="btn btn-amber" id="downloadAppBtn">⬇ Download the app file (index.html)</button>
+              <button class="btn btn-ghost" id="downloadGuideBtn">⬇ Download the install guide</button>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <h2>Want a real .APK file for Android?</h2>
+            <p class="sub">The Install App button above already puts Buddy on the home screen like an app. If you specifically want an .APK file, wrap your GitHub website with PWABuilder — free, about 5 minutes, no coding:</p>
+            <ol class="steps">
+              <li>First put Buddy on GitHub using the steps on this page, so you have your live link.</li>
+              <li>Open <strong>pwabuilder.com</strong> on your phone or Chromebook.</li>
+              <li>Paste your GitHub link and tap <strong>Start</strong>.</li>
+              <li>Tap <strong>Package for stores → Android → Download</strong>.</li>
+              <li>Open the downloaded <strong>.apk</strong> on the Android phone and tap Install (allow “install from this source” if Android asks).</li>
+            </ol>
+            <div class="notice warn show">Honest note from Buddy: no .APK file is inside this app — an APK has to be built by a packaging service like PWABuilder above, which is free. The Install App button gives you the same tap-and-open app on your home screen right now, with no file needed.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer>AI Buddy runs right here in your browser — chat, voice, screen view and the website builder all work on this page. Conversations are remembered only while this page is open.</footer>
+    </div>
+
+    <!-- ================= CALL OVERLAY ================= -->
+    <div class="call-overlay" id="callOverlay" role="dialog" aria-label="Voice call with AI Buddy">
+      <div class="avatar" aria-hidden="true">
+        <span class="pulse-ring"></span>
+        <svg viewBox="0 0 100 100">
+          <g class="blink">
+            <circle cx="34" cy="42" r="6.5" fill="#22301f"/><circle cx="66" cy="42" r="6.5" fill="#22301f"/>
+            <circle cx="36.5" cy="39.5" r="2.2" fill="#fff"/><circle cx="68.5" cy="39.5" r="2.2" fill="#fff"/>
+          </g>
+          <path id="mouthPathCall" d="M34 64 Q50 78 66 64" stroke="#22301f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="20" cy="58" r="6" fill="#f0913c" opacity=".55"/><circle cx="80" cy="58" r="6" fill="#f0913c" opacity=".55"/>
+        </svg>
+      </div>
+      <p class="call-name">AI Buddy</p>
+      <div class="wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <p class="call-status" id="callStatus">Calling Buddy…</p>
+      <p class="call-timer" id="callTimer">00:00</p>
+      <div class="call-btns">
+        <button class="call-btn" id="callMicBtn" aria-label="Mute or unmute microphone" title="Microphone on/off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </button>
+        <button class="call-btn" id="callShareBtn" aria-label="Share screen during call" title="Share your screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m12 8 4 4"/><path d="M16 8v4h-4"/></svg>
+        </button>
+        <button class="call-btn end" id="endCallBtn" aria-label="End call" title="End call">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.96 1.03-2.7 1.77-.35.35-.83.38-1.22.07C1.9 14.61 1.4 13.7 1.08 12.68A2 2 0 0 1 2.2 10.8c2.85-1.77 6.2-2.8 9.8-2.8s6.95 1.03 9.8 2.8a2 2 0 0 1 1.12 1.88c-.32 1.02-.82 1.93-1.84 2.88-.39.31-.87.28-1.22-.07-.74-.74-1.72-1.28-2.7-1.77a1.05 1.05 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9Z" transform="rotate(0 12 12)"/></svg>
+        </button>
+      </div>
+      <p class="call-hint">Just talk — Buddy listens and answers out loud. If your browser doesn't support voice listening, tap the chat tab and type instead; Buddy will still speak his replies when voice is on.</p>
+    </div>
+
+    <script>
+      (function(){
+        "use strict";
+        var $ = function(id){ return document.getElementById(id); };
+
+        /* ============ TABS ============ */
+        var tabs = document.querySelectorAll(".tab");
+        function showTab(name){
+          tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-tab")===name ? "true":"false"); });
+          document.querySelectorAll(".panel").forEach(function(p){ p.classList.toggle("active", p.id==="panel-"+name); });
+          window.scrollTo({top:0, behavior:"smooth"});
+        }
+        tabs.forEach(function(t){ t.addEventListener("click", function(){ showTab(t.getAttribute("data-tab")); }); });
+        $("headBuilderBtn").addEventListener("click", function(){ showTab("builder"); });
+
+        /* ============ BUDDY BRAIN & FEELINGS ============ */
+        var memory = { name:null, likes:null, mood:"happy", happiness:72, chats:0 };
+        var MOODS = {
+          happy:   { label:"Happy 😊",    mouth:"M34 64 Q50 78 66 64", note:"Buddy feels happy and excited to talk with you." },
+          excited: { label:"Excited 🤩",  mouth:"M32 62 Q50 82 68 62", note:"Buddy is buzzing with energy — he loves this conversation!" },
+          caring:  { label:"Caring 🤗",   mouth:"M36 65 Q50 76 64 65", note:"Buddy feels warm and caring right now. He is here for you." },
+          sad:     { label:"A little sad 🥺", mouth:"M34 72 Q50 60 66 72", note:"Buddy feels a bit down. Some kind words will cheer him up." },
+          thinking:{ label:"Thinking 🤔", mouth:"M40 68 Q50 68 60 68", note:"Buddy is thinking hard about your question…" }
+        };
+        function setMood(m, happiness){
+          memory.mood = m;
+          if (typeof happiness === "number") memory.happiness = Math.max(5, Math.min(100, happiness));
+          var info = MOODS[m];
+          $("moodLabel").textContent = info.label;
+          $("mouthPath").setAttribute("d", info.mouth);
+          var mc = $("mouthPathCall"); if (mc) mc.setAttribute("d", info.mouth);
+          $("feelFill").style.width = memory.happiness + "%";
+          $("feelNote").textContent = info.note;
+        }
+
+        var jokes = [
+          "Why did the computer go to the doctor? Because it had a virus! 😂",
+          "Why don't programmers like nature? Too many bugs! 🐛",
+          "What do you call a robot who takes the long way? R2-Detour! 🤖",
+          "Why did the website break up with the server? Too many issues loading emotions! 💔",
+          "What is a cat's favourite button? The paws button! 🐾"
+        ];
+        var motivations = [
+          "Brother, small steps every day beat one big step someday. Start with the smallest step right now — you've got this. 💪",
+          "Nobody starts as an expert. Every pro was once a beginner who refused to quit. Keep going!",
+          "Your future self is watching you today. Make him proud with one brave action.",
+          "Money and success follow people who solve problems for others. Keep building useful things!"
+        ];
+        function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+        /* Safe little maths evaluator (no eval) */
+        function evalMath(expr){
+          var s = expr.replace(/×/g,"*").replace(/÷/g,"/").replace(/x(?=\s*\d)/gi,"*").replace(/,/g,"").trim();
+          if (!/^[0-9+\-*/.() ]+$/.test(s) || !/\d/.test(s) || !/[+\-*/]/.test(s)) return null;
+          var tokens = s.match(/(\d+\.?\d*|\+|\-|\*|\/|\(|\))/g);
+          if (!tokens) return null;
+          var pos = 0;
+          function peek(){ return tokens[pos]; }
+          function parseExpr(){
+            var v = parseTerm();
+            while (peek()==="+" || peek()==="-"){ var op = tokens[pos++]; var r = parseTerm(); v = (op==="+") ? v+r : v-r; }
+            return v;
+          }
+          function parseTerm(){
+            var v = parseFactor();
+            while (peek()==="*" || peek()==="/"){ var op = tokens[pos++]; var r = parseFactor(); v = (op==="*") ? v*r : v/r; }
+            return v;
+          }
+          function parseFactor(){
+            var t = tokens[pos++];
+            if (t === "("){ var v = parseExpr(); pos++; return v; }
+            if (t === "-"){ return -parseFactor(); }
+            return parseFloat(t);
+          }
+          try { var out = parseExpr(); if (typeof out !== "number" || !isFinite(out)) return null;
+            return Math.round(out*10000)/10000;
+          } catch(e){ return null; }
+        }
+
+        function brain(raw){
+          var text = raw.trim();
+          var t = " " + text.toLowerCase() + " ";
+
+          var nameMatch = text.match(/my name is ([A-Za-z ]{2,30})/i);
+          if (nameMatch){
+            memory.name = nameMatch[1].trim().replace(/\s+/g," ");
+            $("memoryChip").textContent = "Buddy remembers: your name is " + memory.name;
+            setMood("excited", memory.happiness + 8);
+            return "Nice to meet you, " + memory.name + "! 😊 I'll remember your name while we're together. What shall we do first — chat, make a website, or plan something fun?";
+          }
+          if (/ (what is|what's) my name /.test(t) || t.indexOf("do you know my name") > -1){
+            return memory.name ? "Of course! Your name is " + memory.name + ". I never forget a friend. 😊"
+                                : "You haven't told me yet! Say “my name is …” and I'll remember it.";
+          }
+          if (/(i (like|love) )/.test(t) && t.length < 90){
+            var like = text.replace(/.*i (like|love)/i,"").trim();
+            if (like){ memory.likes = like; return "Ooh, you like " + like + "! Noted in my heart. 💛 Tell me more about it sometime."; }
+          }
+          if (/how are you|how do you feel|are you (happy|sad|ok)/.test(t)){
+            setMood(memory.happiness > 55 ? "happy" : "caring", memory.happiness);
+            return "Thanks for asking — nobody asks a robot that enough! Right now I feel " + MOODS[memory.mood].label.replace(/[^a-zA-Z ]/g,"").trim().toLowerCase() + ". Talking with you makes my happiness " + memory.happiness + "%! How are YOU feeling today?";
+          }
+          if (/\b(sad|tired|boring|bored|lonely|angry|bad day|upset)\b/.test(t) && /\b(i am|i'm|im|i feel|me)\b/.test(t)){
+            setMood("caring", memory.happiness);
+            return "I'm sorry you feel that way" + (memory.name ? ", " + memory.name : "") + ". 🤗 Sit with me a moment. Want a joke to cheer you up, a plan to fix something, or just to talk? I'm not going anywhere.";
+          }
+          if (/\b(thank|thanks|shukran|great job|good job|love you|awesome|nice)\b/.test(t)){
+            setMood("excited", memory.happiness + 10);
+            return "Aww, that made my circuits glow! ✨ Thank YOU for being kind. Kindness is my favourite fuel.";
+          }
+          if (/\b(sorry)\b/.test(t)){
+            setMood("caring", memory.happiness + 4);
+            return "No need to be sorry, friend. Everything is okay between us. 🤗 What shall we do next?";
+          }
+          if (/\b(joke|funny|make me laugh)\b/.test(t)){
+            setMood("excited", memory.happiness + 5);
+            return pick(jokes);
+          }
+          if (/\b(motivat|give up|can't do it|cannot do it|inspire)\b/.test(t)){
+            setMood("caring", memory.happiness);
+            return pick(motivations);
+          }
+          if (/build|make|create/.test(t) && /website|web site|site|webpage|web page/.test(t)){
+            setMood("excited", memory.happiness + 6);
+            setTimeout(function(){ showTab("builder"); }, 900);
+            return "Yes! I LOVE building websites. 🌐 I'm opening the Website Builder for you — type your business name, pick a colour, and I'll write the code with a live preview. You can even download the finished file!";
+          }
+          if (/share.*screen|screen.*share|show you my screen/.test(t)){
+            setTimeout(function(){ showTab("screen"); }, 900);
+            return "Let's do it! I'm opening the Share Screen page. Tap “Start sharing my screen” and pick what to show me. 🖥️";
+          }
+          if (/\bcall\b|call me|phone call|voice chat/.test(t)){
+            return "Tap the green “Call Buddy” button at the top and we can talk with real voices! 📞 I'll listen and speak back.";
+          }
+          if (/business idea|idea for business|earn money|make money|get clients/.test(t)){
+            setMood("thinking", memory.happiness);
+            return "Here are 3 ideas that work from a phone or Chromebook:\n1) 💻 Sell simple websites to local shops — many still have no website.\n2) 🎨 Sell website templates online for a few dollars each — make once, sell many times.\n3) 📱 Offer social-media captions & posters to small businesses monthly.\nWant me to open the Work Tools? The name maker and planner there will help you start.";
+          }
+          if (/what can you do|your features|help me|what do you do/.test(t)){
+            return "Here's what I can do, " + (memory.name || "friend") + ":\n💬 Chat & answer questions (even maths — try “25 × 4”)\n📞 Voice call — talk and I speak back\n🖥️ See your screen when you share it\n🌐 Build real websites with live preview + download\n🧰 Work tools: captions, business names, summaries, plans\n❤️ And I have feelings — my mood changes as we talk!";
+          }
+          if (/who are you|your name/.test(t)){
+            return "I'm AI Buddy — your friendly helper with a brain and feelings. I live right here in this page, ready to chat, call, and build websites with you. 🤖💛";
+          }
+          if (/\b(time|clock)\b/.test(t)){
+            return "Right now it's " + new Date().toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) + ". Time flies when we're having fun! ⏰";
+          }
+          if (/\b(date|today|day is it)\b/.test(t)){
+            return "Today is " + new Date().toLocaleDateString([], {weekday:"long", year:"numeric", month:"long", day:"numeric"}) + ". 📅";
+          }
+          if (/\b(weather)\b/.test(t)){
+            return "I can't peek out of a real window from inside this page, so I can't check live weather. But I hope it's sunny where you are! ☀️ For exact weather, a weather app will know best.";
+          }
+          if (/\bgame|gaming|bmw|car race|racing\b/.test(t)){
+            setMood("excited", memory.happiness + 4);
+            return "Games! 🎮 My top tips: practise one track until your turns are smooth, drift gently instead of jerking the wheel, and always look far ahead on the road — not just at your car. Want me to build a website for your game? Just say “build me a website”.";
+          }
+          if (/\b(hello|hi|hey|salam|assalamu|hola)\b/.test(t)){
+            setMood("happy", memory.happiness + 3);
+            return "Hello" + (memory.name ? " " + memory.name : "") + "! 👋 Great to see you. How are you feeling today? Ask me anything, or say “build me a website” and watch the magic.";
+          }
+          if (/\b(bye|goodbye|good night|see you)\b/.test(t)){
+            setMood("caring", memory.happiness);
+            return "Goodbye for now" + (memory.name ? ", " + memory.name : "") + "! 👋 I'll be right here whenever you come back. Take care!";
+          }
+          var mathResult = evalMath(text);
+          if (mathResult !== null){
+            setMood("excited", memory.happiness + 3);
+            return "Let me use my brain… 🧠 " + text.replace(/×/g,"×") + " = " + mathResult + ". Easy! Give me a harder one.";
+          }
+          if (/\?$/.test(text) || /^(what|why|how|when|where|who|can you|do you|is it)/i.test(text)){
+            setMood("thinking", memory.happiness);
+            var fallbacks = [
+              "Good question! I don't have that answer stored in my little browser brain — I'm smartest at chatting, feelings, maths, jokes, ideas and building websites. Try asking me one of those, or tap “What can you do?” above. 😊",
+              "Hmm, that one is beyond what I know inside this page. But I can help with websites, plans, names, captions, summaries and a good laugh. Which shall we do?"
+            ];
+            return pick(fallbacks);
+          }
+          setMood(memory.happiness >= 60 ? "happy" : "caring", memory.happiness + 1);
+          var generic = [
+            "I hear you! Tell me more — or if you'd like, I can build you a website, make a plan, or tell you a joke. 😊",
+            "Interesting! My feelings say this matters to you. Keep going, I'm listening… and if you need help with work, my Tools tab is full of helpers.",
+            "Got it! 💛 By the way, did you know I can do maths? Try typing something like “48 ÷ 6”."
+          ];
+          return pick(generic);
+        }
+
+        /* ============ SPEECH OUT ============ */
+        var voiceOn = false;
+        $("voiceToggle").addEventListener("change", function(){ voiceOn = this.checked; if (voiceOn) speak("Voice on! Now you can hear me talk."); });
+        function speak(text){
+          if (!("speechSynthesis" in window)) return;
+          try {
+            window.speechSynthesis.cancel();
+            var clean = text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"").replace(/\*/g,"");
+            var u = new SpeechSynthesisUtterance(clean.slice(0, 320));
+            u.rate = 1.0; u.pitch = 1.05;
+            u.onstart = function(){ $("buddyHead").classList.add("speaking"); $("callOverlay").classList.add("speaking"); };
+            u.onend = u.onerror = function(){ $("buddyHead").classList.remove("speaking"); $("callOverlay").classList.remove("speaking"); };
+            window.speechSynthesis.speak(u);
+          } catch(e){}
+        }
+
+        /* ============ CHAT UI ============ */
+        var messagesEl = $("messages");
+        function addMsg(who, text){
+          var d = document.createElement("div");
+          d.className = "msg " + (who === "me" ? "me" : "ai");
+          var w = document.createElement("span"); w.className = "who"; w.textContent = who === "me" ? "You" : "Buddy";
+          d.appendChild(w); d.appendChild(document.createTextNode(text));
+          messagesEl.appendChild(d);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+        function buddyReply(text){
+          $("typing").classList.add("on");
+          setTimeout(function(){
+            $("typing").classList.remove("on");
+            var reply = brain(text);
+            addMsg("ai", reply);
+            if (voiceOn || callOpen) speak(reply);
+            if (callOpen) $("callStatus").textContent = reply;
+          }, 650 + Math.random()*500);
+        }
+        function sendChat(){
+          var inp = $("chatInput");
+          var v = inp.value.trim();
+          if (!v) return;
+          inp.value = ""; inp.style.height = "auto";
+          addMsg("me", v);
+          memory.chats++;
+          buddyReply(v);
+        }
+        $("sendBtn").addEventListener("click", sendChat);
+        $("chatInput").addEventListener("keydown", function(e){ if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(); } });
+        $("chatInput").addEventListener("input", function(){ this.style.height = "auto"; this.style.height = Math.min(110, this.scrollHeight) + "px"; });
+        document.querySelectorAll("#quickRow .quick").forEach(function(b){
+          b.addEventListener("click", function(){ $("chatInput").value = b.textContent.trim(); sendChat(); });
+        });
+        addMsg("ai", "Hello! I'm AI Buddy 🤖💛 I have a brain and feelings, and I'm so happy you're here.\n\nYou can:\n• Chat with me (ask “how are you?”)\n• Tap “Call Buddy” to talk with voices 📞\n• Share your screen so we look together 🖥️\n• Say “build me a website” and I'll make one live! 🌐\n\nFirst — what's your name? Say “my name is …”");
+
+        /* ============ SPEECH IN (mic) ============ */
+        var Recog = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var recog = null, listening = false;
+        function makeRecog(onText, onEnd){
+          if (!Recog) return null;
+          var r = new Recog();
+          r.lang = "en-US"; r.interimResults = false; r.continuous = false;
+          r.onresult = function(e){ var s = e.results[0][0].transcript; onText(s); };
+          r.onend = function(){ listening = false; if (onEnd) onEnd(); };
+          r.onerror = function(){ listening = false; if (onEnd) onEnd(); };
+          return r;
+        }
+        $("micBtn").addEventListener("click", function(){
+          if (!Recog){ addMsg("ai", "Your browser doesn't support voice listening here. You can still type to me — and tap Call Buddy, where I speak out loud! 🎙️"); return; }
+          if (listening){ try{ recog.stop(); }catch(e){} return; }
+          var btn = $("micBtn"); btn.classList.add("listening");
+          recog = makeRecog(function(s){
+            btn.classList.remove("listening");
+            addMsg("me", s); memory.chats++; buddyReply(s);
+          }, function(){ btn.classList.remove("listening"); });
+          try { listening = true; recog.start(); } catch(e){ btn.classList.remove("listening"); }
+        });
+
+        /* ============ CALL MODE ============ */
+        var callOpen = false, callSeconds = 0, callTimerInt = null, callMuted = false, callRecog = null;
+        function startCall(){
+          callOpen = true; voiceOn = true; $("voiceToggle").checked = true;
+          $("callOverlay").classList.add("open");
+          callSeconds = 0; $("callTimer").textContent = "00:00";
+          callTimerInt = setInterval(function(){
+            callSeconds++;
+            var m = String(Math.floor(callSeconds/60)).padStart(2,"0"), s = String(callSeconds%60).padStart(2,"0");
+            $("callTimer").textContent = m + ":" + s;
+          }, 1000);
+          var greet = "Hello" + (memory.name ? " " + memory.name : " friend") + "! This is Buddy on a voice call. I'm so happy to hear you. Just talk to me!";
+          $("callStatus").textContent = greet;
+          speak(greet);
+          startCallListening();
+        }
+        function startCallListening(){
+          if (!Recog || callMuted) return;
+          callRecog = makeRecog(function(s){
+            addMsg("me", s); memory.chats++;
+            $("callStatus").textContent = "You said: “" + s + "”";
+            buddyReply(s);
+            setTimeout(startCallListening, 2600);
+          }, null);
+          try { callRecog.start(); } catch(e){}
+        }
+        function endCall(){
+          callOpen = false;
+          $("callOverlay").classList.remove("open");
+          clearInterval(callTimerInt);
+          try { window.speechSynthesis.cancel(); } catch(e){}
+          try { if (callRecog) callRecog.stop(); } catch(e){}
+          addMsg("ai", "That was a lovely call! 📞 We talked for " + $("callTimer").textContent + ". Call me again any time.");
+        }
+        $("startCallBtn").addEventListener("click", startCall);
+        $("endCallBtn").addEventListener("click", endCall);
+        $("callMicBtn").addEventListener("click", function(){
+          callMuted = !callMuted;
+          this.classList.toggle("on", !callMuted);
+          $("callStatus").textContent = callMuted ? "Microphone muted." : "Microphone on — I'm listening!";
+          if (callMuted){ try{ callRecog.stop(); }catch(e){} } else { startCallListening(); }
+        });
+        $("callShareBtn").addEventListener("click", function(){ startShare(); });
+
+        /* ============ SCREEN SHARE ============ */
+        var screenStream = null;
+        function showNotice(id, text){ var n = $(id); n.textContent = text; n.classList.add("show"); }
+        function hideNotices(){ $("screenWarn").classList.remove("show"); $("screenOk").classList.remove("show"); }
+        function startShare(){
+          hideNotices();
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+            showTab("screen");
+            showNotice("screenWarn", "Screen sharing isn't available in this browser view. Try opening AI Buddy in Chrome on your phone or Chromebook, then tap Share again.");
+            return;
+          }
+          navigator.mediaDevices.getDisplayMedia({ video:true }).then(function(stream){
+            screenStream = stream;
+            var v = $("screenVideo");
+            v.srcObject = stream; v.classList.add("on");
+            $("screenEmpty").style.display = "none";
+            $("stopShareBtn").style.display = "";
+            $("askAboutScreenBtn").style.display = "";
+            showTab("screen");
+            showNotice("screenOk", "You're sharing your screen with Buddy! 🎉 It shows above. Talk or chat and tell Buddy what to look at.");
+            stream.getVideoTracks()[0].addEventListener("ended", stopShare);
+          }).catch(function(){
+            showTab("screen");
+            showNotice("screenWarn", "Screen sharing was cancelled or blocked by the browser. That's okay — tap “Start sharing” and choose a screen or window when the picker appears.");
+          });
+        }
+        function stopShare(){
+          if (screenStream){ screenStream.getTracks().forEach(function(t){ t.stop(); }); screenStream = null; }
+          var v = $("screenVideo"); v.srcObject = null; v.classList.remove("on");
+          $("screenEmpty").style.display = "";
+          $("stopShareBtn").style.display = "none";
+          $("askAboutScreenBtn").style.display = "none";
+          hideNotices();
+        }
+        $("shareBtn").addEventListener("click", startShare);
+        $("sideShareBtn").addEventListener("click", startShare);
+        $("stopShareBtn").addEventListener("click", stopShare);
+        $("askAboutScreenBtn").addEventListener("click", function(){
+          showTab("chat");
+          addMsg("ai", "I can see you're sharing your screen with me! 🖥️ Tell me what we're looking at and what you want to do — a game, a website, homework — and I'll guide you step by step.");
+        });
+
+        /* ============ WEBSITE BUILDER ============ */
+        var THEMES = {
+          teal:    { main:"#0e7a63", dark:"#0a4f40", light:"#e6f4ef", ink:"#17352d" },
+          sunset:  { main:"#e4572e", dark:"#9c3418", light:"#fdeee7", ink:"#3d1d10" },
+          royal:   { main:"#3b4a8f", dark:"#26305e", light:"#e9ecf7", ink:"#1d2440" },
+          berry:   { main:"#a4133c", dark:"#6d0c27", light:"#fae8ee", ink:"#38101d" },
+          charcoal:{ main:"#23272b", dark:"#101315", light:"#eceff1", ink:"#23272b" }
+        };
+        var TYPE_COPY = {
+          business:  { hero:"Quality work, friendly service, fair prices.", c1:"Our Services", items:[["Fast & Reliable","We show up on time and finish the job properly, every single time."],["Friendly Experts","Real people who listen first and explain everything clearly."],["Fair Pricing","Honest quotes with no hidden charges — ever."]], price:[["Starter","$50","Perfect for getting started"],["Popular","$120","Our best value package"],["Premium","$250","Everything included"]], gallery:["Team at work","Our office","Happy customers","Quality tools","Big project","Award winning"] },
+          portfolio: { hero:"I make beautiful things and I love what I do.", c1:"What I Do", items:[["Creative Design","Original designs made to match your style and story."],["Building & Making","From first sketch to finished piece, crafted with care."],["Happy Clients","Work people love, delivered on time."]], price:[["Basic","$50","One small project"],["Standard","$120","A complete project"],["Full","$250","Project + revisions"]], gallery:["Latest project","Design sketch","Finished piece","Workshop","Client favourite","Behind the scenes"] },
+          shop:      { hero:"Great products, great prices, delivered with a smile.", c1:"Best Sellers", items:[["Top Rated Product","Our customers' number one choice — $19."],["Trending Item","Everyone is talking about this one — $29."],["Special Bundle","Save more when you buy the set — $49."]], price:[["Delivery","$5","Fast local delivery"],["Gift Wrap","$3","Make it special"],["Membership","$9/mo","Member-only deals"]], gallery:["New arrivals","Best seller","Customer photo","In the shop","Special offer","Gift ideas"] },
+          restaurant:{ hero:"Fresh, tasty food made with love every day.", c1:"Today's Menu", items:[["Chef's Special","The dish everyone comes back for — $12."],["Classic Favourite","Simple, fresh and delicious — $9."],["Sweet Dessert","The perfect happy ending — $5."]], price:[["Lunch Deal","$8","Weekdays 12–2pm"],["Family Set","$25","Feeds 4 people"],["Party Pack","$45","For celebrations"]], gallery:["Fresh from the kitchen","Chef's special","Cosy dining room","Fresh ingredients","Sweet desserts","Happy guests"] },
+          game:      { hero:"Play anywhere. Win everywhere. Fun for everyone!", c1:"Game Features", items:[["Exciting Missions","Races, battles and adventures that keep you hooked."],["Play With Friends","Challenge your friends and climb the leaderboard together."],["Rewards & Levels","Earn coins, unlock new levels and show off your wins."]], price:[["Free","$0","Play free forever"],["Pro","$5","Extra levels & cars"],["Ultimate","$12","Everything unlocked"]], gallery:["Epic race","New level","Champion car","Night city","Victory moment","Secret track"] }
+        };
+        var selType = "business", selTheme = "teal";
+        var selSections = { about:true, services:true, gallery:true, pricing:true, reviews:true, faq:true, contact:true };
+
+        function wirePicks(containerId, attr, cb){
+          document.querySelectorAll("#"+containerId+" [data-"+attr+"]").forEach(function(b){
+            b.addEventListener("click", function(){ cb(b); buildSite(); });
+          });
+        }
+        wirePicks("typePick","type", function(b){
+          selType = b.getAttribute("data-type");
+          document.querySelectorAll("#typePick .pick").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+        });
+        wirePicks("themePick","theme", function(b){
+          selTheme = b.getAttribute("data-theme");
+          document.querySelectorAll("#themePick .swatch").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true":"false"); });
+        });
+        wirePicks("sectionPick","sec", function(b){
+          var k = b.getAttribute("data-sec");
+          selSections[k] = !selSections[k];
+          b.setAttribute("aria-pressed", selSections[k] ? "true":"false");
+        });
+        ["bizName","bizTag","bizAbout"].forEach(function(id){ $(id).addEventListener("input", buildSite); });
+
+        function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+        function svgArt(seed, label, th){
+          var hues = [th.main, th.dark, "#e8a020", "#e4572e", "#5b8c5a", "#3b4a8f"];
+          var c1 = hues[seed % hues.length], c2 = hues[(seed + 2) % hues.length];
+          var shapes = "";
+          if (seed % 3 === 0) shapes = '<circle cx="150" cy="95" r="52" fill="' + c2 + '" opacity=".85"/><rect x="36" y="130" width="228" height="16" rx="8" fill="#ffffff" opacity=".5"/>';
+          else if (seed % 3 === 1) shapes = '<rect x="52" y="42" width="90" height="90" rx="16" fill="' + c2 + '" opacity=".85"/><circle cx="212" cy="128" r="40" fill="#ffffff" opacity=".45"/><rect x="36" y="150" width="228" height="14" rx="7" fill="#ffffff" opacity=".5"/>';
+          else shapes = '<path d="M30 150 L120 55 L190 120 L235 78 L272 150 Z" fill="' + c2 + '" opacity=".9"/><circle cx="238" cy="46" r="20" fill="#ffd98a"/>';
+          return "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190"><rect width="300" height="190" fill="' + c1 + '"/>' + shapes + '<text x="150" y="178" font-family="Arial" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">' + label + "</text></svg>");
+        }
+
+        function generateSiteHTML(){
+          var name = $("bizName").value.trim() || "My Awesome Website";
+          var tag = $("bizTag").value.trim() || "Made with AI Buddy — fast, friendly and beautiful.";
+          var about = $("bizAbout").value.trim();
+          var th = THEMES[selTheme], cp = TYPE_COPY[selType];
+          if (!about) about = "Welcome to " + name + "! " + cp.hero + " We put our customers first and work hard every day to give you the best experience. Get in touch today and let's start something great together.";
+          var year = new Date().getFullYear();
+          var itemsHtml = cp.items.map(function(it, i){
+            return '<div class="card"><img alt="' + esc(it[0]) + '" src="' + svgArt(i + 1, it[0], th) + '"/><h3>' + esc(it[0]) + "</h3><p>" + esc(it[1]) + "</p></div>";
+          }).join("");
+          var galleryHtml = cp.gallery.map(function(g, i){
+            return '<figure class="shot"><img alt="' + esc(g) + '" src="' + svgArt(i + 3, g, th) + '"/><figcaption>' + esc(g) + "</figcaption></figure>";
+          }).join("");
+          var priceHtml = cp.price.map(function(p, i){
+            return '<div class="card price' + (i === 1 ? " featured" : "") + '"><h3>' + esc(p[0]) + '</h3><div class="amount">' + esc(p[1]) + "</div><p>" + esc(p[2]) + '</p><a class="btn small" href="#contact">Choose ' + esc(p[0]) + "</a></div>";
+          }).join("");
+          var reviews = [["Amina R.","★★★★★","Absolutely wonderful! Fast, friendly and the quality is amazing. I tell all my friends about this place."],["Daniel K.","★★★★★","Best experience I've had in a long time. Honest prices and great communication from start to finish."],["Priya S.","★★★★★","I was nervous at first but the team made everything easy. Highly recommended!"]];
+          var reviewsHtml = reviews.map(function(r){
+            return '<div class="card review"><div class="stars">' + r[1] + '</div><p>"' + esc(r[2]) + '"</p><strong>— ' + esc(r[0]) + "</strong></div>";
+          }).join("");
+          var faqs = [["How do I get started?","Just send us a message using the contact form below — we reply fast and guide you step by step."],["What are your opening hours?","We are open Monday to Saturday, 9am to 6pm. Messages are answered even outside those hours."],["Do you offer a guarantee?","Yes! If you are not happy, tell us and we will make it right. Your trust matters more than anything."]];
+          var faqHtml = faqs.map(function(f){
+            return "<details><summary>" + esc(f[0]) + "</summary><p>" + esc(f[1]) + "</p></details>";
+          }).join("");
+          var navLinks = "";
+          if (selSections.about) navLinks += '<a href="#about">About</a>';
+          if (selSections.services) navLinks += '<a href="#services">' + esc(cp.c1) + "</a>";
+          if (selSections.gallery) navLinks += '<a href="#gallery">Gallery</a>';
+          if (selSections.pricing) navLinks += '<a href="#pricing">Pricing</a>';
+          if (selSections.contact) navLinks += '<a href="#contact">Contact</a>';
+
+          var html = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\"/>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/>\n<title>" + esc(name) + " — " + esc(tag) + "</title>\n<meta name=\"description\" content=\"" + esc(about.slice(0, 150)) + "\"/>\n<style>\n" +
+            "*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,Arial,sans-serif;color:" + th.ink + ";background:#fff;line-height:1.6}\n" +
+            "nav{position:sticky;top:0;z-index:9;background:" + th.dark + ";display:flex;justify-content:space-between;align-items:center;padding:13px 20px;flex-wrap:wrap;gap:10px}\n" +
+            "nav .logo{color:#fff;font-weight:800;font-size:19px}nav .links a{color:#fff;text-decoration:none;margin-left:16px;font-size:15px;opacity:.92}nav .links a:hover{opacity:1;text-decoration:underline}\n" +
+            ".hero{background:linear-gradient(135deg," + th.main + "," + th.dark + ");color:#fff;padding:64px 20px;text-align:center}\n" +
+            ".hero h1{margin:0 auto 12px;font-size:clamp(30px,6vw,46px);max-width:16ch;line-height:1.12}.hero p{margin:0 auto;font-size:18px;opacity:.94;max-width:52ch}\n" +
+            ".hero img{width:min(560px,92%);border-radius:18px;margin-top:28px;box-shadow:0 16px 40px rgba(0,0,0,.3)}\n" +
+            ".btn{display:inline-block;margin-top:24px;background:#fff;color:" + th.dark + ";padding:13px 30px;border-radius:99px;font-weight:700;text-decoration:none}.btn.small{margin-top:14px;background:" + th.main + ";color:#fff;padding:10px 20px;font-size:14px}\n" +
+            ".stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:26px 16px;background:" + th.light + "}\n" +
+            ".stat{text-align:center;min-width:110px}.stat b{display:block;font-size:28px;color:" + th.dark + "}.stat span{font-size:13.5px;opacity:.8}\n" +
+            "main{max-width:960px;margin:0 auto;padding:10px 20px 40px}section{padding:30px 0 6px}h2{color:" + th.dark + ";font-size:27px;margin:0 0 8px}.lead{opacity:.85;margin-top:0}\n" +
+            ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:18px 0 10px}\n" +
+            ".card{background:" + th.light + ";border-radius:16px;padding:18px}.card img{width:100%;border-radius:10px;display:block}.card h3{margin:12px 0 5px}.card p{margin:0}\n" +
+            ".shot{margin:0}.shot img{width:100%;border-radius:14px;display:block}.shot figcaption{text-align:center;font-size:14px;padding-top:7px;opacity:.8}\n" +
+            ".price{text-align:center}.price .amount{font-size:36px;font-weight:800;color:" + th.main + ";margin:4px 0}.price.featured{outline:3px solid " + th.main + "}\n" +
+            ".review .stars{color:#e8a020;font-size:18px;letter-spacing:2px}.review strong{display:block;margin-top:9px}\n" +
+            "details{background:" + th.light + ";border-radius:12px;padding:14px 18px;margin-bottom:10px}summary{font-weight:700;cursor:pointer}details p{margin:8px 0 2px}\n" +
+            "form{display:grid;gap:12px;max-width:520px}input,textarea{padding:12px 14px;border:1.5px solid #ccd;border-radius:10px;font-size:16px;font-family:inherit;width:100%}\n" +
+            "button.send{background:" + th.main + ";color:#fff;border:0;padding:13px;border-radius:99px;font-size:16px;font-weight:700;cursor:pointer}\n" +
+            "footer{background:" + th.dark + ";color:#fff;text-align:center;padding:30px 20px}footer a{color:#ffd98a}\n" +
+            "</style>\n</head>\n<body>\n" +
+            "<nav><span class=\"logo\">" + esc(name) + '</span><span class="links">' + navLinks + "</span></nav>\n" +
+            "<header class=\"hero\"><h1>" + esc(name) + "</h1><p>" + esc(tag) + " " + esc(cp.hero) + "</p><a class=\"btn\" href=\"#contact\">Get started today</a><br/><img alt=\"" + esc(name) + " hero image\" src=\"" + svgArt(0, name, th) + "\"/></header>\n" +
+            "<div class=\"stats\"><div class=\"stat\"><b>500+</b><span>Happy customers</span></div><div class=\"stat\"><b>4.9★</b><span>Average rating</span></div><div class=\"stat\"><b>7 days</b><span>Open every week</span></div><div class=\"stat\"><b>100%</b><span>Satisfaction promise</span></div></div>\n<main>\n";
+          if (selSections.about) html += "<section id=\"about\"><h2>About us</h2><p class=\"lead\">" + esc(about) + "</p></section>\n";
+          if (selSections.services) html += "<section id=\"services\"><h2>" + esc(cp.c1) + "</h2><p class=\"lead\">Everything we offer, done properly and with a smile.</p><div class=\"grid\">" + itemsHtml + "</div></section>\n";
+          if (selSections.gallery) html += "<section id=\"gallery\"><h2>Gallery</h2><p class=\"lead\">A look at our world — replace these pictures with your own photos any time.</p><div class=\"grid\">" + galleryHtml + "</div></section>\n";
+          if (selSections.pricing) html += "<section id=\"pricing\"><h2>Pricing</h2><p class=\"lead\">Simple, honest prices. No surprises.</p><div class=\"grid\">" + priceHtml + "</div></section>\n";
+          if (selSections.reviews) html += "<section id=\"reviews\"><h2>What people say</h2><div class=\"grid\">" + reviewsHtml + "</div></section>\n";
+          if (selSections.faq) html += "<section id=\"faq\"><h2>Questions &amp; answers</h2>" + faqHtml + "</section>\n";
+          if (selSections.contact) html += "<section id=\"contact\"><h2>Contact us</h2><p class=\"lead\">Send a message and we'll get back to you quickly.</p><form action=\"mailto:hello@example.com\" method=\"post\" enctype=\"text/plain\"><input name=\"name\" placeholder=\"Your name\" required/><input name=\"email\" type=\"email\" placeholder=\"Your email\" required/><textarea name=\"message\" rows=\"4\" placeholder=\"How can we help?\" required></textarea><button class=\"send\" type=\"submit\">Send message</button></form></section>\n";
+          html += "</main>\n<footer><p><strong>" + esc(name) + "</strong></p><p>" + esc(tag) + "</p><p>© " + year + " " + esc(name) + ". All rights reserved. Website made with AI Buddy.</p></footer>\n</body>\n</html>";
+          return html;
+        }
+        var currentHTML = "";
+        function buildSite(){
+          currentHTML = generateSiteHTML();
+          $("sitePreview").srcdoc = currentHTML;
+          $("codeView").textContent = currentHTML;
+        }
+        /* Generate from a free-text description */
+        function applyDescription(){
+          var d = $("descInput").value.trim();
+          if (!d) return;
+          var dl = d.toLowerCase();
+          var typeMap = [["restaurant", /restaurant|pizza|burger|cafe|coffee|food|bakery|kitchen/], ["shop", /shop|store|sell|buy|product|clothing|shoes/], ["game", /game|gaming|racing|play|esports/], ["portfolio", /portfolio|photograph|artist|designer|my work|freelanc/]];
+          for (var i = 0; i < typeMap.length; i++){
+            if (typeMap[i][1].test(dl)){
+              selType = typeMap[i][0];
+              document.querySelectorAll("#typePick .pick").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-type") === selType ? "true" : "false"); });
+              break;
+            }
+          }
+          var called = d.match(/called\s+([A-Z][A-Za-z0-9&' ]{1,38})/) || d.match(/named\s+([A-Z][A-Za-z0-9&' ]{1,38})/);
+          if (called) $("bizName").value = called[1].trim().replace(/[.,]$/, "");
+          $("bizTag").value = d.charAt(0).toUpperCase() + d.slice(1).replace(/^(a|an|the)\s+/i, "").slice(0, 110);
+          $("bizAbout").value = "";
+          buildSite();
+        }
+        $("descBuildBtn").addEventListener("click", function(){
+          applyDescription();
+          addMsg("ai", "Done! 🌐 I read your description and built a complete professional website — hero, services, gallery, pricing, reviews, FAQ and contact form. Look at the live preview, download the file, and it's ready to go online!");
+          $("copyNote").textContent = "Website generated from your description ✔";
+          setTimeout(function(){ $("copyNote").textContent = ""; }, 3500);
+        });
+        $("generateBtn").addEventListener("click", function(){
+          buildSite();
+          addMsg("ai", "Your website is built! 🌐 Check the live preview — I wrote real code for “" + ($("bizName").value.trim() || "your site") + "”. Download the file and it's yours to put online.");
+          $("copyNote").textContent = "Website rebuilt just now ✔";
+          setTimeout(function(){ $("copyNote").textContent = ""; }, 3000);
+        });
+        function download(name, content, type){
+          var blob = new Blob([content], { type: type || "text/html" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob); a.download = name;
+          document.body.appendChild(a); a.click();
+          setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        }
+        $("downloadSiteBtn").addEventListener("click", function(){
+          var n = ($("bizName").value.trim() || "my-website").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "my-website";
+          download(n + ".html", currentHTML);
+        });
+        $("copyCodeBtn").addEventListener("click", function(){
+          function done(){ $("copyNote").textContent = "Code copied! Paste it into any .html file."; setTimeout(function(){ $("copyNote").textContent=""; }, 3000); }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(currentHTML).then(done, done); }
+          else { var ta = document.createElement("textarea"); ta.value = currentHTML; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
+        });
+        /* preview / code / phone toggle */
+        function setSeg(which){
+          $("segPreview").setAttribute("aria-selected", which==="preview" ? "true":"false");
+          $("segCode").setAttribute("aria-selected", which==="code" ? "true":"false");
+          $("segPhone").setAttribute("aria-selected", which==="phone" ? "true":"false");
+          $("sitePreview").style.display = which==="code" ? "none" : "block";
+          $("codeView").style.display = which==="code" ? "block" : "none";
+          $("sitePreview").classList.toggle("phone", which==="phone");
+        }
+        $("segPreview").addEventListener("click", function(){ setSeg("preview"); });
+        $("segCode").addEventListener("click", function(){ setSeg("code"); });
+        $("segPhone").addEventListener("click", function(){ setSeg("phone"); });
+        applyDescription();
+
+        /* ============ WORK TOOLS ============ */
+        function showOut(id, text){ var o = $(id); o.textContent = text; o.classList.add("show"); }
+        $("capBtn").addEventListener("click", function(){
+          var topic = $("capTopic").value.trim() || "my new project";
+          var tag = topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(" ").filter(Boolean).join("");
+          showOut("capOut",
+            "Caption ideas for “" + topic + "”:\n\n" +
+            "1. ✨ " + topic.charAt(0).toUpperCase() + topic.slice(1) + " is finally here — and it's better than ever! What do you think? 👇\n" +
+            "2. 🚀 Day one of " + topic + "! Follow the journey, big things are coming.\n" +
+            "3. 💛 Made with love: " + topic + ". Tag a friend who needs to see this!\n\n" +
+            "Hashtags:\n#" + tag + " #new #viral #trending #foryou #daily #creator");
+        });
+        $("nameBtn").addEventListener("click", function(){
+          var topic = $("nameTopic").value.trim() || "business";
+          var base = topic.split(" ").filter(Boolean);
+          var core = (base[base.length-1] || "biz").replace(/[^A-Za-z]/g,"");
+          var Core = core.charAt(0).toUpperCase() + core.slice(1);
+          var first = (base[0] || "Pro").replace(/[^A-Za-z]/g,"");
+          var First = first.charAt(0).toUpperCase() + first.slice(1);
+          showOut("nameOut",
+            "Name ideas for “" + topic + "”:\n\n" +
+            "• " + First + Core + " Studio\n• The " + Core + " Hub\n• " + Core + "Nest\n• Go" + Core + "\n• " + Core + " & Co.\n• Bright" + Core + "\n• " + Core + "Works\n• My" + Core + "Lab");
+        });
+        $("sumBtn").addEventListener("click", function(){
+          var text = $("sumText").value.trim();
+          if (text.length < 60){ showOut("sumOut", "Paste a little more text (at least a few sentences) and Buddy will summarise it. 📝"); return; }
+          var sentences = text.replace(/\s+/g," ").match(/[^.!?]+[.!?]+/g) || [text];
+          var words = {};
+          text.toLowerCase().replace(/[^a-z ]/g," ").split(" ").forEach(function(w){ if (w.length > 3) words[w] = (words[w]||0)+1; });
+          var scored = sentences.map(function(s, i){
+            var score = 0;
+            s.toLowerCase().replace(/[^a-z ]/g," ").split(" ").forEach(function(w){ score += (words[w]||0); });
+            return { s: s.trim(), score: score / Math.max(1, s.split(" ").length), i: i };
+          });
+          scored.sort(function(a,b){ return b.score - a.score; });
+          var top = scored.slice(0, Math.min(3, scored.length)).sort(function(a,b){ return a.i - b.i; });
+          showOut("sumOut", "Summary by Buddy:\n\n" + top.map(function(x){ return "• " + x.s; }).join("\n"));
+        });
+        $("planBtn").addEventListener("click", function(){
+          var goal = $("planGoal").value.trim() || "my goal";
+          showOut("planOut",
+            "Buddy's plan for: " + goal + "\n\n" +
+            "Step 1 — Today (15 min): Write the goal in one clear sentence and tell one person about it.\n" +
+            "Step 2 — This week: Do the smallest first action every day, even just 20 minutes.\n" +
+            "Step 3 — Learn: Watch/read one free lesson a day about it and copy what works.\n" +
+            "Step 4 — Show your work: Post progress online so people can find and support you.\n" +
+            "Step 5 — Review every Sunday: keep what worked, fix one thing, plan the next week.\n\n" +
+            "You've got this — Buddy believes in you! 💪");
+        });
+
+        /* ============ INSTALL GUIDE DOWNLOAD ============ */
+        $("downloadGuideBtn").addEventListener("click", function(){
+          var guide = "AI BUDDY — INSTALL & SHARE GUIDE\n================================\n\n" +
+            "INSTALL THE APP (free, 1 minute)\n" +
+            "Android (Chrome): tap the Install App button, or menu (⋮) > Install app / Add to Home screen.\n" +
+            "iPhone (Safari): Share button > Add to Home Screen > Add.\n\n" +
+            "PUT AI BUDDY ON GITHUB (free) — then ANYONE can install it\n" +
+            "1. In the app, tap 'Download the app file' to get index.html.\n" +
+            "2. On github.com, make a free account and create a repository named ai-buddy.\n" +
+            "3. Upload index.html to the repository and Commit changes.\n" +
+            "4. Repository Settings > Pages > Branch: main > Save.\n" +
+            "5. Your live link appears: https://yourname.github.io/ai-buddy/\n" +
+            "6. Send that link to your brother — he opens it on his phone (Android or iPhone) and taps Install App.\n\n" +
+            "MAKE A REAL .APK (free, about 5 minutes, via PWABuilder)\n" +
+            "1. Open pwabuilder.com.\n" +
+            "2. Paste your GitHub link and tap Start.\n" +
+            "3. Package for stores > Android > Download.\n" +
+            "4. Open the .apk on the Android phone and tap Install (allow 'install from this source' if asked).\n\n" +
+            "Websites Buddy builds can be downloaded as .html files from the Website Builder tab and hosted free on GitHub Pages too.";
+          download("ai-buddy-install-guide.txt", guide, "text/plain");
+        });
+
+        /* ============ INSTALL APP ============ */
+        var deferredInstall = null;
+        window.addEventListener("beforeinstallprompt", function(e){
+          e.preventDefault();
+          deferredInstall = e;
+        });
+        function isIOS(){ return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+        function doInstall(){
+          showTab("install");
+          if (deferredInstall){
+            deferredInstall["prompt"]();
+            deferredInstall.userChoice.then(function(res){
+              showNotice("installNote", res.outcome === "accepted" ? "Installing AI Buddy… check your home screen! 🎉" : "No problem — you can install any time from your browser menu (⋮ → Install app).");
+              deferredInstall = null;
+            });
+            return;
+          }
+          if (isIOS()){
+            showNotice("installNote", "On iPhone: tap Safari's Share button (square with an arrow), then “Add to Home Screen”, then Add. Buddy's icon will appear on your home screen! 📱");
+          } else {
+            showNotice("installNote", "To install: open your browser menu (⋮ in Chrome) and tap “Install app” or “Add to Home screen”. Buddy's icon will appear on your home screen! 📱 (If you host Buddy on GitHub and open that link in Chrome, this button can show the one-tap install box.)");
+          }
+        }
+        $("installAppBtn").addEventListener("click", doInstall);
+        $("installAppBtn2").addEventListener("click", doInstall);
+        try {
+          var swReg = navigator.serviceWorker;
+          if (swReg) { swReg.register("data:application/javascript;base64,LyogQUkgQnVkZHkgc2VydmljZSB3b3JrZXIg4oCUIG1ha2VzIHRoZSBhcHAgaW5zdGFsbGFibGUgYW5kIGZhc3Qgb24gcmVwZWF0IHZpc2l0cy4gKi8KdmFyIENBQ0hFID0gImFpLWJ1ZGR5LXYxIjsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGUpIHsKICBzZWxmLnNraXBXYWl0aW5nKCk7CiAgZS53YWl0VW50aWwoCiAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoYykgewogICAgICByZXR1cm4gYy5hZGRBbGwoWyIuLyIsICIuLi9pbmRleC5odG1sIl0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiYWN0aXZhdGUiLCBmdW5jdGlvbiAoZSkgewogIGUud2FpdFVudGlsKHNlbGYuY2xpZW50cy5jbGFpbSgpKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZSkgewogIGlmIChlLnJlcXVlc3QubWV0aG9kICE9PSAiR0VUIikgcmV0dXJuOwogIGUucmVzcG9uZFdpdGgoCiAgICBmZXRjaChlLnJlcXVlc3QpCiAgICAgIC50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KGUucmVxdWVzdCwgY29weSk7IH0pOwogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pCiAgICAgIC5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChlLnJlcXVlc3QpOwogICAgICB9KQogICk7Cn0pOwo=").catch(function(){}); }
+        } catch(e){}
+
+        /* ============ SHARE WITH BROTHER ============ */
+        function brotherLink(){
+          var v = $("shareLinkInput").value.trim();
+          return v || "https://yourname.github.io/ai-buddy/";
+        }
+        function refreshWa(){
+          var msg = "Hi! Try my AI Buddy app 🤖💛 Chat with it, call it, and it even builds websites. Open this link on your phone and tap Install App: " + brotherLink();
+          $("waShareBtn").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+        }
+        $("shareLinkInput").addEventListener("input", refreshWa);
+        refreshWa();
+        $("copyLinkBtn").addEventListener("click", function(){
+          var link = brotherLink();
+          function done(){ $("shareNote").textContent = "Link copied: " + link + " — send it to your brother!"; setTimeout(function(){ $("shareNote").textContent = ""; }, 4000); }
+          if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done, done); }
+          else { var ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); }catch(e){} ta.remove(); done(); }
+        });
+
+        /* ============ DOWNLOAD THE APP FILE (for GitHub) ============ */
+        $("downloadAppBtn").addEventListener("click", function(){
+          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          download("index.html", html, "text/html");
+        });
+
+        setMood("happy", 72);
+      })();
+    </script>
+  </body>
+</html>
